@@ -1,0 +1,68 @@
+/* ---------- Fullscreen background ---------- */
+
+.loading-wrapper {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background-image: url('/loading-monkey.jpg');
+  background-size: cover;        /* fills entire screen, crops if needed */
+  background-position: center;   /* keeps monkey/scene centered */
+  background-repeat: no-repeat;
+  background-color: #0a0a0a;     /* fallback if image fails to load */
+  overflow: hidden;
+}
+
+/* ---------- Dark overlay so text stays readable on any photo ---------- */
+.loading-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 1;
+}
+
+/* ---------- Content on top of the background ---------- */
+.loading-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;     /* pin content near bottom, let image breathe */
+  height: 100%;
+  gap: 20px;
+  padding: 0 24px 80px;          /* 80px bottom padding so it's not glued to edge */
+  color: #fff;
+}
+
+/* ---------- Loading dots ---------- */
+.loading-dots span {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin: 0 7px;
+  background: #fbbf24;
+  border-radius: 50%;
+  animation: bounce 1s infinite ease-in-out;
+  box-shadow: 0 0 12px rgba(251, 191, 36, 0.7);
+}
+
+.loading-dots span:nth-child(2) { animation-delay: 0.15s; }
+.loading-dots span:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes bounce {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40%           { transform: scale(1);   opacity: 1; }
+}
+
+/* ---------- Text ---------- */
+.loading-text {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-align: center;
+  color: #ffffff;
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.9);
+  margin: 0;
+}
