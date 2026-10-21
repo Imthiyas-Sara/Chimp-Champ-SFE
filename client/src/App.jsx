@@ -1,15 +1,51 @@
+// client/src/App.jsx
 import { useState, useCallback } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import IntroVideo from './components/IntroVideo';
 import LoadingScreen from './components/LoadingScreen';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import { AuthProvider, useAuth } from './context/AuthContext';
 
-const PHASE = {
-  INTRO: 'intro',
-  LOADING: 'loading',
-  APP: 'app',
-};
+const PHASE = { INTRO: 'intro', LOADING: 'loading', APP: 'app' };
+
+function Dashboard() {
+  const { user, logout } = useAuth();
+  return (
+    <div style={{ padding: 40, fontFamily: 'system-ui' }}>
+      <h1>Welcome, {user?.username}</h1>
+      <p>
+        Badge: {user?.badge} · Points: {user?.totalPoints}
+      </p>
+      <button onClick={logout}>Log out</button>
+    </div>
+  );
+}
+
+function Protected({ children }) {
+  const { isAuthenticated, loading } = useAuth();
+  if (loading) return <div style={{ padding: 40 }}>Loading…</div>;
+  if (!isAuthenticated) return <Navigate to="/login" replace />;
+  return children;
+}
+
+function AppRoutes() {
+  return (
+    <Routes>
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+      <Route
+        path="/dashboard"
+        element={
+          <Protected>
+            <Dashboard />
+          </Protected>
+        }
+      />
+      <Route path="*" element={<Navigate to="/login" replace />} />
+    </Routes>
+  );
+}
 
 export default function App() {
   const [phase, setPhase] = useState(() =>
@@ -27,11 +63,9 @@ export default function App() {
 
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path="/login"    element={<Login />} />
-        <Route path="/register" element={<Register />} />
-        <Route path="*"         element={<Navigate to="/login" replace />} />
-      </Routes>
+      <AuthProvider>
+        <AppRoutes />
+      </AuthProvider>
     </BrowserRouter>
   );
 }
