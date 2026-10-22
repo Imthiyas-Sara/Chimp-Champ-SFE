@@ -5,22 +5,10 @@ import IntroVideo from './components/IntroVideo';
 import LoadingScreen from './components/LoadingScreen';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import Dashboard from './pages/Dashboard';
 import { AuthProvider, useAuth } from './context/AuthContext';
 
 const PHASE = { INTRO: 'intro', LOADING: 'loading', APP: 'app' };
-
-function Dashboard() {
-  const { user, logout } = useAuth();
-  return (
-    <div style={{ padding: 40, fontFamily: 'system-ui' }}>
-      <h1>Welcome, {user?.username}</h1>
-      <p>
-        Badge: {user?.badge} · Points: {user?.totalPoints}
-      </p>
-      <button onClick={logout}>Log out</button>
-    </div>
-  );
-}
 
 function Protected({ children }) {
   const { isAuthenticated, loading } = useAuth();
@@ -34,6 +22,7 @@ function AppRoutes() {
     <Routes>
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
+
       <Route
         path="/dashboard"
         element={
@@ -42,6 +31,41 @@ function AppRoutes() {
           </Protected>
         }
       />
+
+      {/* Placeholders — build these in the next slice */}
+      <Route
+        path="/game/:level"
+        element={
+          <Protected>
+            <div style={{ padding: 40, color: '#fff' }}>Game – coming next</div>
+          </Protected>
+        }
+      />
+      <Route
+        path="/leaderboard"
+        element={
+          <Protected>
+            <div style={{ padding: 40, color: '#fff' }}>Leaderboard – coming soon</div>
+          </Protected>
+        }
+      />
+      <Route
+        path="/guide"
+        element={
+          <Protected>
+            <div style={{ padding: 40, color: '#fff' }}>Guide – coming soon</div>
+          </Protected>
+        }
+      />
+      <Route
+        path="/account"
+        element={
+          <Protected>
+            <div style={{ padding: 40, color: '#fff' }}>Account – coming soon</div>
+          </Protected>
+        }
+      />
+
       <Route path="*" element={<Navigate to="/login" replace />} />
     </Routes>
   );
