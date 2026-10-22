@@ -1,0 +1,262 @@
+/* client/src/styles/dashboard.css */
+.dashboard-bg {
+  min-height: 100vh;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.75)),
+    url('/login-bg.jpg') center / cover no-repeat fixed;
+  padding-top: 96px; /* matches bigger navbar height */
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 99px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 36px;
+  background: rgba(15, 15, 15, 0.94);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+  z-index: 100;
+}
+
+/* ---------- Logo ---------- */
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  transition: transform 0.15s ease;
+}
+
+.navbar-logo:hover {
+  transform: scale(1.03);
+}
+
+.navbar-logo-img {
+  height: 56px;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.6));
+}
+
+
+
+/* ---------- Nav links ---------- */
+.navbar-links {
+  display: flex;
+  gap: 40px;
+}
+
+.nav-link {
+  color: #d4d4d4;
+  text-decoration: none;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 8px 0;
+  border-bottom: 4px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: #fff;
+}
+
+.nav-link.active {
+  color: #fbbf24;
+  border-bottom-color: #fbbf24;
+}
+
+/* ---------- Right-side icon buttons ---------- */
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.nav-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  background: rgba(251, 191, 36, 0.18);      /* amber tint so icons are visible */
+  border: 2px solid rgba(251, 191, 36, 0.55);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  text-decoration: none;
+  padding: 0;
+}
+
+.nav-icon-btn:hover {
+  background: rgba(251, 191, 36, 0.35);
+  transform: scale(1.08);
+  box-shadow: 0 4px 16px rgba(251, 191, 36, 0.35);
+}
+
+.nav-icon-btn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+/* ---------- The actual icon image ---------- */
+.nav-icon {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  display: block;
+  /* In case the PNG icons are dark-on-transparent, this keeps them visible */
+  filter: brightness(0) invert(1);
+}
+
+/* ---------- Main area ---------- */
+.dashboard-main {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 56px 32px;
+}
+
+.dashboard-title {
+  text-align: center;
+  font-size: 3.4rem;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.9);
+  margin: 0 0 56px;
+}
+
+/* ---------- Grid of three cards ---------- */
+.levels-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 36px;
+}
+
+@media (max-width: 1000px) {
+  .levels-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Level cards ---------- */
+.level-card {
+  padding: 48px 36px;
+  background: rgba(20, 20, 20, 0.88);
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  border-radius: 24px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.55);
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/* Each card gets its own accent glow on hover */
+.level-easy:hover {
+  transform: translateY(-10px);
+  border-color: rgba(134, 239, 172, 0.85);
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.6),
+    0 0 40px rgba(134, 239, 172, 0.45);
+}
+
+.level-medium:hover {
+  transform: translateY(-10px);
+  border-color: rgba(251, 191, 36, 0.85);
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.6),
+    0 0 40px rgba(251, 191, 36, 0.45);
+}
+
+.level-hard:hover {
+  transform: translateY(-10px);
+  border-color: rgba(248, 113, 113, 0.85);
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.6),
+    0 0 40px rgba(248, 113, 113, 0.45);
+}
+
+.level-emoji {
+  font-size: 4rem;
+  margin-bottom: 12px;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.6));
+}
+
+.level-name {
+  font-size: 2.4rem;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin: 0 0 28px;
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.7);
+}
+
+.level-easy .level-name { color: #86efac; }
+.level-medium .level-name { color: #fbbf24; }
+.level-hard .level-name { color: #f87171; }
+
+.level-details {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 36px;
+  color: #d4d4d4;
+  font-size: 1.9rem;
+  line-height: 2.1;
+}
+
+.level-play-btn {
+  width: 100%;
+  padding: 18px;
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #1a1a1a;
+  background: #fbbf24;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.level-play-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.level-easy .level-play-btn { background: #86efac; }
+.level-easy .level-play-btn:hover { background: #a7f3b8; }
+
+.level-medium .level-play-btn { background: #fbbf24; }
+.level-medium .level-play-btn:hover { background: #fcd34d; }
+
+.level-hard .level-play-btn { background: #f87171; }
+.level-hard .level-play-btn:hover { background: #fca5a5; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 700px) {
+  .navbar {
+    padding: 0 16px;
+    height: 76px;
+  }
+  .dashboard-bg { padding-top: 84px; }
+  .navbar-logo-img { width: 44px; height: 44px; }
+  .navbar-links { gap: 18px; }
+  .nav-link { font-size: 1rem; }
+  .nav-icon-btn { width: 44px; height: 44px; }
+  .nav-icon { width: 24px; height: 24px; }
+  .dashboard-title { font-size: 2.2rem; letter-spacing: 2px; }
+  .level-card { padding: 36px 24px; }
+  .level-name { font-size: 1.9rem; }
+  .level-details { font-size: 1.1rem; }
+}
