@@ -1,78 +1,46 @@
 // client/src/components/MusicButton.jsx
-import { useRef, useState, useEffect, useCallback } from 'react';
-import { request } from '../api/client';
+import { useMusic } from '../context/MusicContext';
 
 export default function MusicButton() {
-  const audioRef = useRef(null);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [src, setSrc] = useState(null);
+  const { isPlaying, isMuted, loading, playMusic, pauseMusic, toggleMute } =
+    useMusic();
 
-  const loadAndPlay = useCallback(async () => {
-    try {
-      setLoading(true);
-      const data = await request('/api/music/track?tag=relaxing');
-      setSrc(data.track.audio);
-      await new Promise((r) => setTimeout(r, 0));
-      if (audioRef.current) {
-        await audioRef.current.play();
-        setIsPlaying(true);
-      }
-    } catch (err) {
-      // eslint-disable-next-line no-console
-      console.warn('Music load failed:', err.message);
-      setIsPlaying(false);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+  const handleClick = () => {
+    if (loading) return;
 
-  const toggle = () => {
-    if (!audioRef.current) return;
-
-    if (!src) {
-      loadAndPlay();
+    if (!isPlaying) {
+      playMusic();
       return;
     }
 
-    if (isPlaying) {
-      audioRef.current.pause();
-      setIsPlaying(false);
-    } else {
-      audioRef.current
-        .play()
-        .then(() => setIsPlaying(true))
-        .catch((err) => {
-          // eslint-disable-next-line no-console
-          console.warn('Play failed:', err);
-        });
-    }
+    // Playing — toggle mute
+    toggleMute();
   };
 
-  useEffect(() => {
-    if (audioRef.current && src) {
-      audioRef.current.load();
-    }
-  }, [src]);
+  const iconSrc = isMuted ? '/mute.png' : '/unmute.png';
+  const title = loading
+    ? 'Loading music…'
+    : !isPlaying
+    ? 'Play music'
+    : isMuted
+    ? 'Unmute music'
+    : 'Mute music';
 
   return (
-    <>
-      <audio ref={audioRef} src={src || undefined} loop preload="auto" />
-      <button
-        className="nav-icon-btn"
-        onClick={toggle}
-        disabled={loading}
-        aria-label={isPlaying ? 'Mute music' : 'Play music'}
-        aria-pressed={isPlaying}
-        title={loading ? 'Loading…' : isPlaying ? 'Mute' : 'Play music'}
-        type="button"
-      >
-        <img
-          src={isPlaying ? '/unmute.png' : '/mute.png'}
-          alt=""
-          className="nav-icon"
-        />
-      </button>
-    </>
+    <button
+      className="nav-icon-btn"
+      onClick={handleClick}
+      onContextMenu={(e) => {
+        e.preventDefault();
+        pauseMusic();
+      }}
+      disabled={loading}
+      aria-label={title}
+      aria-pressed={isPlaying && !isMuted}
+      title={title}
+      type="button"
+    >
+      <img src={iconSrc} alt="" className="nav-icon" />
+    </button>
   );
 }
