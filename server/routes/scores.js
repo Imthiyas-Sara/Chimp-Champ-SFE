@@ -6,10 +6,8 @@ const requireAuth = require('../middleware/auth');
 const router = express.Router();
 
 const VALID_LEVELS = ['easy', 'medium', 'hard'];
-const scoreRoutes = require('./routes/scores');
-app.use('/api/scores', scoreRoutes);
+
 // POST /api/scores  { level: 'easy'|'medium'|'hard', score: Number }
-// Updates highest score for that level atomically and adds to totalPoints.
 router.post('/', requireAuth, async (req, res) => {
   try {
     const { level, score } = req.body;
@@ -24,7 +22,6 @@ router.post('/', requireAuth, async (req, res) => {
     const user = await User.findById(req.user._id);
     if (!user) return res.status(404).json({ message: 'User not found' });
 
-    // Only raise the per-level high score, never lower it
     if (score > (user.highestScores[level] || 0)) {
       user.highestScores[level] = score;
     }
