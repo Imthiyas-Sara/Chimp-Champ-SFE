@@ -7,6 +7,7 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import Game from './pages/Game';
 
 const PHASE = { INTRO: 'intro', LOADING: 'loading', APP: 'app' };
 
@@ -32,20 +33,11 @@ function AppRoutes() {
         }
       />
 
-      {/* Placeholders — build these in the next slice */}
       <Route
         path="/game/:level"
         element={
           <Protected>
-            <div style={{ padding: 40, color: '#fff' }}>Game – coming next</div>
-          </Protected>
-        }
-      />
-      <Route
-        path="/leaderboard"
-        element={
-          <Protected>
-            <div style={{ padding: 40, color: '#fff' }}>Leaderboard – coming soon</div>
+            <Game />
           </Protected>
         }
       />

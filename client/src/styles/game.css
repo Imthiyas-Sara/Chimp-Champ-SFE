@@ -1,0 +1,435 @@
+/* client/src/styles/game.css */
+
+/* ============================================================
+   BASE (shared across all levels)
+   ============================================================ */
+.game-bg {
+  min-height: 150vh;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)),
+    url('/login-bg.jpg') center / cover no-repeat fixed;
+  padding: 32px 24px 64px;
+  color: #f5f5f5;
+  transition: background 0.4s ease;
+}
+
+/* ============================================================
+   LEVEL THEMES
+   ============================================================ */
+
+/* ---------- EASY — calm jungle green ---------- */
+.game-theme-easy {
+  background:
+    linear-gradient(rgba(10, 40, 25, 0.55), rgba(5, 20, 12, 0.82)),
+    url('/login-bg.jpg') center / cover no-repeat fixed;
+}
+
+.game-theme-easy .game-hud {
+  border-color: rgba(134, 239, 172, 0.4);
+  box-shadow: 0 0 24px rgba(134, 239, 172, 0.18);
+}
+
+.game-theme-easy .game-board {
+  border-color: rgba(134, 239, 172, 0.35);
+  box-shadow:
+    0 16px 44px rgba(0, 0, 0, 0.55),
+    0 0 32px rgba(134, 239, 172, 0.15);
+}
+
+.game-theme-easy .game-title {
+  color: #86efac;
+  text-shadow:
+    0 4px 18px rgba(0, 0, 0, 0.8),
+    0 0 22px rgba(134, 239, 172, 0.35);
+}
+
+.game-theme-easy .hud-value { color: #86efac; }
+
+.game-theme-easy .game-btn {
+  background: #86efac;
+  color: #0a2a15;
+}
+.game-theme-easy .game-btn:hover:not(:disabled) { background: #a7f3b8; }
+
+.game-theme-easy .answer-input {
+  border-color: rgba(134, 239, 172, 0.7);
+  color: #86efac;
+}
+.game-theme-easy .answer-input:focus { border-color: #86efac; }
+
+.game-theme-easy .game-feedback { color: #86efac; }
+
+.game-theme-easy .game-over-card {
+  border-color: rgba(134, 239, 172, 0.5);
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.7),
+    0 0 40px rgba(134, 239, 172, 0.25);
+}
+.game-theme-easy .game-over-card h1 { color: #86efac; }
+
+/* ---------- MEDIUM — warm sunset amber ---------- */
+.game-theme-medium {
+  background:
+    linear-gradient(rgba(50, 30, 5, 0.55), rgba(25, 15, 2, 0.82)),
+    url('/login-bg.jpg') center / cover no-repeat fixed;
+}
+
+.game-theme-medium .game-hud {
+  border-color: rgba(251, 191, 36, 0.45);
+  box-shadow: 0 0 24px rgba(251, 191, 36, 0.2);
+}
+
+.game-theme-medium .game-board {
+  border-color: rgba(251, 191, 36, 0.4);
+  box-shadow:
+    0 16px 44px rgba(0, 0, 0, 0.55),
+    0 0 32px rgba(251, 191, 36, 0.18);
+}
+
+.game-theme-medium .game-title {
+  color: #fbbf24;
+  text-shadow:
+    0 4px 18px rgba(0, 0, 0, 0.8),
+    0 0 22px rgba(251, 191, 36, 0.4);
+}
+
+.game-theme-medium .hud-value { color: #fbbf24; }
+
+.game-theme-medium .game-btn {
+  background: #fbbf24;
+  color: #1a1a1a;
+}
+.game-theme-medium .game-btn:hover:not(:disabled) { background: #fcd34d; }
+
+.game-theme-medium .answer-input {
+  border-color: rgba(251, 191, 36, 0.75);
+  color: #fbbf24;
+}
+.game-theme-medium .answer-input:focus { border-color: #fbbf24; }
+
+.game-theme-medium .game-feedback { color: #fbbf24; }
+
+.game-theme-medium .game-over-card {
+  border-color: rgba(251, 191, 36, 0.5);
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.7),
+    0 0 40px rgba(251, 191, 36, 0.3);
+}
+.game-theme-medium .game-over-card h1 { color: #fbbf24; }
+
+/* ---------- HARD — volcanic red ---------- */
+.game-theme-hard {
+  background:
+    linear-gradient(rgba(50, 5, 5, 0.6), rgba(25, 2, 2, 0.85)),
+    url('/login-bg.jpg') center / cover no-repeat fixed;
+}
+
+.game-theme-hard .game-hud {
+  border-color: rgba(248, 113, 113, 0.5);
+  box-shadow: 0 0 28px rgba(248, 113, 113, 0.28);
+}
+
+.game-theme-hard .game-board {
+  border-color: rgba(248, 113, 113, 0.45);
+  box-shadow:
+    0 16px 44px rgba(0, 0, 0, 0.6),
+    0 0 36px rgba(248, 113, 113, 0.25);
+}
+
+.game-theme-hard .game-title {
+  color: #f87171;
+  text-shadow:
+    0 4px 18px rgba(0, 0, 0, 0.85),
+    0 0 24px rgba(248, 113, 113, 0.5);
+}
+
+.game-theme-hard .hud-value { color: #f87171; }
+
+.game-theme-hard .game-btn {
+  background: #f87171;
+  color: #1a0505;
+}
+.game-theme-hard .game-btn:hover:not(:disabled) { background: #fca5a5; }
+
+.game-theme-hard .answer-input {
+  border-color: rgba(248, 113, 113, 0.8);
+  color: #f87171;
+}
+.game-theme-hard .answer-input:focus { border-color: #f87171; }
+
+.game-theme-hard .game-feedback { color: #f87171; }
+
+.game-theme-hard .game-over-card {
+  border-color: rgba(248, 113, 113, 0.55);
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.75),
+    0 0 44px rgba(248, 113, 113, 0.35);
+}
+.game-theme-hard .game-over-card h1 { color: #f87171; }
+
+.game-theme-hard .hud-value.hud-danger {
+  color: #fff;
+  background: rgba(248, 113, 113, 0.25);
+  padding: 4px 10px;
+  border-radius: 8px;
+  animation: pulse-hard 0.5s infinite alternate;
+}
+
+@keyframes pulse-hard {
+  from { opacity: 1; transform: scale(1); }
+  to   { opacity: 0.7; transform: scale(1.15); }
+}
+
+/* ============================================================
+   HUD
+   ============================================================ */
+.game-hud {
+  max-width: 1100px;
+  margin: 0 auto 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 18px 28px;
+  background: rgba(20, 20, 20, 0.92);
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.puzzle-card {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 280px;
+  margin-bottom: 20px;
+  padding: 18px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.hud-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.43rem;
+}
+
+.hud-label {
+  color: #b8b8b8;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-size: 1.16rem;
+}
+
+.hud-value {
+  font-weight: 800;
+  font-size: 1.65rem;
+  transition: color 0.3s ease;
+}
+
+.hud-value.hud-danger {
+  color: #f87171;
+  animation: pulse 0.7s infinite alternate;
+}
+
+@keyframes pulse {
+  from { opacity: 1; transform: scale(1); }
+  to   { opacity: 0.6; transform: scale(1.12); }
+}
+
+.hud-icon {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+}
+
+.hud-hearts {
+  display: flex;
+  gap: 6px;
+}
+
+.hud-heart {
+  width: 31px;
+  height: 31px;
+  object-fit: contain;
+}
+
+/* ============================================================
+   LIVES — bigger label + hearts (targeted override)
+   ============================================================ */
+.hud-item-lives .hud-label {
+  font-size: 1.55rem;   /* bigger than the shared 1.16rem */
+  color: #fff;          /* brighter so the label reads clearly */
+}
+
+.hud-item-lives .hud-hearts {
+  gap: 2px;            /* wider spacing so bigger hearts breathe */
+}
+
+.hud-item-lives .hud-heart {
+  width: 100px;          /* bigger than the shared 31px */
+  height: 100px;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
+}
+
+/* ============================================================
+   TITLE / BOARD / FORM
+   ============================================================ */
+.game-title {
+  text-align: center;
+  font-size: 2.2rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: 0 0 28px;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.game-board {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 36px 32px;
+  background: rgba(20, 20, 20, 0.92);
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  border-radius: 22px;
+  text-align: center;
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(10px);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.puzzle-loading {
+  font-size: 2rem;
+  color: #b8b8b8;
+  padding: 60px 0;
+}
+
+.puzzle-image {
+  display: block;
+  max-width: 100%;
+  max-height: 360px;
+  object-fit: contain;
+  margin: 0 auto;
+  border-radius: 12px;
+  background: #fff;
+  padding: 10px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+}
+
+.answer-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.answer-label {
+  font-size: 2rem;
+  color: #d0d0d0;
+  font-weight: 600;
+}
+
+.answer-input {
+  width: 120px;
+  padding: 14px;
+  font-size: 2rem;
+  font-weight: 800;
+  text-align: center;
+  border-radius: 12px;
+  border: 2px solid rgba(251, 191, 36, 0.6);
+  background: rgba(255, 255, 255, 0.08);
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.answer-input:focus {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.answer-input::-webkit-outer-spin-button,
+.answer-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.answer-input[type='number'] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.game-btn {
+  padding: 14px 32px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.game-btn:hover:not(:disabled) {
+  transform: scale(1.05);
+}
+
+.game-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.game-feedback {
+  margin-top: 22px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  min-height: 1.6em;
+  transition: color 0.2s ease;
+}
+
+/* ============================================================
+   GAME OVER
+   ============================================================ */
+.game-over-card {
+  max-width: 520px;
+  margin: 120px auto;
+  padding: 48px 36px;
+  background: rgba(20, 20, 20, 0.95);
+  border: 2px solid rgba(251, 191, 36, 0.5);
+  border-radius: 22px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+}
+
+.game-over-card h1 {
+  font-size: 2.6rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: 0 0 20px;
+}
+
+.game-over-score  { font-size: 2rem; font-weight: 800; margin: 0 0 8px; }
+.game-over-badge  { font-size: 1.3rem; color: #86efac; margin: 0 0 8px; }
+.game-over-points { font-size: 1.2rem; color: #b8b8b8; margin: 0 0 24px; }
+.game-over-warn   { color: #fca5a5; margin: 0 0 20px; }
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+@media (max-width: 700px) {
+  .game-hud { padding: 14px 18px; gap: 14px; }
+  .hud-item { font-size: 1.16rem; }
+  .hud-value { font-size: 1.32rem; }
+  .game-title { font-size: 1.6rem; }
+  .game-board { padding: 24px 18px; }
+  .answer-input { width: 90px; font-size: 1.6rem; }
+
+  /* Keep bigger Lives proportional on small screens too */
+  .hud-item-lives .hud-label { font-size: 1.3rem; }
+  .hud-item-lives .hud-heart { width: 34px; height: 34px; }
+  .hud-item-lives .hud-hearts { gap: 8px; }
+}
