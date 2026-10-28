@@ -27,7 +27,7 @@ const LEVELS = [
     name: 'HARD',
     missions: 5,
     lives: 2,
-    timeText: '10 seconds per mission',
+    timeText: '20 seconds per mission',
   },
 ];
 

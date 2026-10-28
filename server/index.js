@@ -46,6 +46,9 @@ app.use(
 // ---------- Routes ----------
 app.use('/api/auth', authRoutes);
 
+const scoreRoutes = require('./routes/scores');
+app.use('/api/scores', scoreRoutes);
+
 // ---------- Database + start ----------
 mongoose
   .connect(process.env.MONGO_URI)
