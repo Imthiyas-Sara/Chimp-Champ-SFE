@@ -1,13 +1,11 @@
 // client/src/pages/Login.jsx
 import { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
-import { useMusic } from '../context/MusicContext';
+import useAuth from '../context/useAuth';
 import '../styles/auth.css';
 
 export default function Login() {
   const { login } = useAuth();
-  const { playMusic } = useMusic();
   const navigate = useNavigate();
   const location = useLocation();
   const justRegistered = Boolean(location.state?.registered);
@@ -23,7 +21,6 @@ export default function Login() {
     setSubmitting(true);
     try {
       await login(email, password);
-      playMusic();                 // fire-and-forget: start music, don't await
       navigate('/dashboard');
     } catch (err) {
       setError(err.message);
