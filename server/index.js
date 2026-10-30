@@ -8,10 +8,11 @@ const session = require('express-session');
 const MongoStore = require('connect-mongo').default;
 
 const authRoutes = require('./routes/auth');
+const scoreRoutes = require('./routes/scores');
+const musicRoutes = require('./routes/music');
 
 const app = express();
 
-// ---------- CORS (credentials required for cookies) ----------
 app.use(
   cors({
     origin: 'http://localhost:5173',
@@ -19,10 +20,8 @@ app.use(
   })
 );
 
-// ---------- Body parsing ----------
 app.use(express.json());
 
-// ---------- Session middleware ----------
 app.use(
   session({
     name: 'chimp.sid',
@@ -32,24 +31,21 @@ app.use(
     store: MongoStore.create({
       mongoUrl: process.env.MONGO_URI,
       collectionName: 'sessions',
-      ttl: 7 * 24 * 60 * 60, // 7 days in seconds
+      ttl: 7 * 24 * 60 * 60,
     }),
     cookie: {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
       sameSite: 'lax',
-      maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days in ms
+      maxAge: 7 * 24 * 60 * 60 * 1000,
     },
   })
 );
 
-// ---------- Routes ----------
 app.use('/api/auth', authRoutes);
-
-const scoreRoutes = require('./routes/scores');
 app.use('/api/scores', scoreRoutes);
+app.use('/api/music', musicRoutes);
 
-// ---------- Database + start ----------
 mongoose
   .connect(process.env.MONGO_URI)
   .then(() => console.log('MongoDB connected'))
