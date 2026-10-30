@@ -1,7 +1,7 @@
 // client/src/pages/Dashboard.jsx
 import { useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar';
-import { useAuth } from '../context/AuthContext';
+import useAuth from '../context/useAuth';
 import '../styles/dashboard.css';
 
 const LEVELS = [
@@ -27,7 +27,7 @@ const LEVELS = [
     name: 'HARD',
     missions: 5,
     lives: 2,
-    timeText: '10 seconds per mission',
+    timeText: '20 seconds per mission',
   },
 ];
 
