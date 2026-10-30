@@ -42,7 +42,6 @@ export function MusicProvider({ children }) {
         setIsPlaying(true);
         setIsMuted(false);
       } catch (err) {
-        // eslint-disable-next-line no-console
         console.error('Music load failed:', err);
       } finally {
         setLoading(false);
@@ -57,7 +56,6 @@ export function MusicProvider({ children }) {
       await audio.play();
       setIsPlaying(true);
     } catch (err) {
-      // eslint-disable-next-line no-console
       console.error('Resume failed:', err);
     }
   }, [loading, isPlaying, src, isMuted]);
@@ -85,11 +83,18 @@ export function MusicProvider({ children }) {
     setIsPlaying(false);
   }, []);
 
+  const value = {
+    isPlaying,
+    isMuted,
+    loading,
+    playMusic,
+    pauseMusic,
+    toggleMute,
+    stopMusic,
+  };
+
   return (
-    <MusicContext.Provider
-      value={{ isPlaying, isMuted, loading, playMusic, pauseMusic, toggleMute, stopMusic }}
-    >
-      {/* The <audio> element has no src attribute initially */}
+    <MusicContext.Provider value={value}>
       <audio ref={audioRef} loop preload="auto" />
       {children}
     </MusicContext.Provider>

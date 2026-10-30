@@ -20,13 +20,21 @@ router.get('/track', async (req, res) => {
       `&format=json&limit=1&audioformat=mp32&tags=${encodeURIComponent(tag)}`;
 
     const upstream = await fetch(url);
+    if (!upstream.ok) {
+      throw new Error(`Jamendo API ${upstream.status}`);
+    }
+
     const data = await upstream.json();
 
-    if (!data?.results?.length) {
+    if (!Array.isArray(data?.results) || !data.results.length) {
       return res.status(404).json({ message: 'No track found' });
     }
 
     const t = data.results[0];
+    if (!t.audio) {
+      return res.status(502).json({ message: 'Music track has no playable audio' });
+    }
+
     return res.json({
       track: {
         id: t.id,
