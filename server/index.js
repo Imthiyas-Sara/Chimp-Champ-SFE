@@ -9,6 +9,7 @@ const MongoStore = require('connect-mongo').default;
 
 const authRoutes = require('./routes/auth');
 const musicRoutes = require('./routes/music');
+const leaderboardRoutes = require('./routes/leaderboard');
 
 const app = express();
 
@@ -50,6 +51,7 @@ app.use('/api/music', musicRoutes);
 
 const scoreRoutes = require('./routes/scores');
 app.use('/api/scores', scoreRoutes);
+app.use('/api/leaderboard', leaderboardRoutes);
 
 // ---------- Database + start ----------
 mongoose

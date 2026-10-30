@@ -7,6 +7,7 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
 import Game from './pages/Game';
+import Leaderboard from './pages/Leaderboard';
 import { AuthProvider } from './context/AuthContext';
 import { MusicProvider } from './context/MusicContext';
 import useAuth from './context/useAuth';
@@ -49,6 +50,14 @@ function AppRoutes() {
         element={
           <Protected>
             <div style={{ padding: 40, color: '#fff' }}>Guide – coming soon</div>
+          </Protected>
+        }
+      />
+      <Route
+        path="/leaderboard"
+        element={
+          <Protected>
+            <Leaderboard />
           </Protected>
         }
       />
