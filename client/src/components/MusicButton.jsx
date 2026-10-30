@@ -1,5 +1,5 @@
 // client/src/components/MusicButton.jsx
-import { useMusic } from '../context/MusicContext';
+import useMusic from '../context/useMusic';
 
 export default function MusicButton() {
   const { isPlaying, isMuted, loading, playMusic, pauseMusic, toggleMute } =
