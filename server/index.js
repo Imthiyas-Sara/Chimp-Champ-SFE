@@ -8,13 +8,14 @@ const session = require('express-session');
 const MongoStore = require('connect-mongo').default;
 
 const authRoutes = require('./routes/auth');
+const musicRoutes = require('./routes/music');
 
 const app = express();
 
 // ---------- CORS (credentials required for cookies) ----------
 app.use(
   cors({
-    origin: 'http://localhost:5173',
+    origin: ['http://localhost:5173', 'http://localhost:5174'],
     credentials: true,
   })
 );
@@ -45,6 +46,7 @@ app.use(
 
 // ---------- Routes ----------
 app.use('/api/auth', authRoutes);
+app.use('/api/music', musicRoutes);
 
 const scoreRoutes = require('./routes/scores');
 app.use('/api/scores', scoreRoutes);

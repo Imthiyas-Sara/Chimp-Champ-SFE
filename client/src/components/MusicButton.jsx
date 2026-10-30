@@ -12,14 +12,18 @@ export default function MusicButton() {
     try {
       setLoading(true);
       const data = await request('/api/music/track?tag=relaxing');
-      setSrc(data.track.audio);
+      const audioUrl = data?.track?.audio;
+      if (!audioUrl) throw new Error('Music API returned no audio URL');
+
+      setSrc(audioUrl);
       await new Promise((r) => setTimeout(r, 0));
       if (audioRef.current) {
+        audioRef.current.src = audioUrl;
+        audioRef.current.load();
         await audioRef.current.play();
         setIsPlaying(true);
       }
     } catch (err) {
-      // eslint-disable-next-line no-console
       console.warn('Music load failed:', err.message);
       setIsPlaying(false);
     } finally {
@@ -43,7 +47,6 @@ export default function MusicButton() {
         .play()
         .then(() => setIsPlaying(true))
         .catch((err) => {
-          // eslint-disable-next-line no-console
           console.warn('Play failed:', err);
         });
     }

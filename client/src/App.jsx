@@ -6,8 +6,10 @@ import LoadingScreen from './components/LoadingScreen';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
-import { AuthProvider, useAuth } from './context/AuthContext';
 import Game from './pages/Game';
+import { AuthProvider } from './context/AuthContext';
+import { MusicProvider } from './context/MusicContext';
+import useAuth from './context/useAuth';
 
 const PHASE = { INTRO: 'intro', LOADING: 'loading', APP: 'app' };
 
@@ -41,6 +43,7 @@ function AppRoutes() {
           </Protected>
         }
       />
+
       <Route
         path="/guide"
         element={
@@ -80,7 +83,9 @@ export default function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
-        <AppRoutes />
+        <MusicProvider>
+          <AppRoutes />
+        </MusicProvider>
       </AuthProvider>
     </BrowserRouter>
   );

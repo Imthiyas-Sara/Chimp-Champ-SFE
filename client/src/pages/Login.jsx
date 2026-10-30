@@ -1,7 +1,7 @@
 // client/src/pages/Login.jsx
 import { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
+import useAuth from '../context/useAuth';
 import '../styles/auth.css';
 
 export default function Login() {
