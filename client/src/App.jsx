@@ -1,15 +1,67 @@
+// client/src/App.jsx
 import { useState, useCallback } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import IntroVideo from './components/IntroVideo';
 import LoadingScreen from './components/LoadingScreen';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import Dashboard from './pages/Dashboard';
+import { AuthProvider, useAuth } from './context/AuthContext';
+import Game from './pages/Game';
 
-const PHASE = {
-  INTRO: 'intro',
-  LOADING: 'loading',
-  APP: 'app',
-};
+const PHASE = { INTRO: 'intro', LOADING: 'loading', APP: 'app' };
+
+function Protected({ children }) {
+  const { isAuthenticated, loading } = useAuth();
+  if (loading) return <div style={{ padding: 40 }}>Loading…</div>;
+  if (!isAuthenticated) return <Navigate to="/login" replace />;
+  return children;
+}
+
+function AppRoutes() {
+  return (
+    <Routes>
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+
+      <Route
+        path="/dashboard"
+        element={
+          <Protected>
+            <Dashboard />
+          </Protected>
+        }
+      />
+
+      <Route
+        path="/game/:level"
+        element={
+          <Protected>
+            <Game />
+          </Protected>
+        }
+      />
+      <Route
+        path="/guide"
+        element={
+          <Protected>
+            <div style={{ padding: 40, color: '#fff' }}>Guide – coming soon</div>
+          </Protected>
+        }
+      />
+      <Route
+        path="/account"
+        element={
+          <Protected>
+            <div style={{ padding: 40, color: '#fff' }}>Account – coming soon</div>
+          </Protected>
+        }
+      />
+
+      <Route path="*" element={<Navigate to="/login" replace />} />
+    </Routes>
+  );
+}
 
 export default function App() {
   const [phase, setPhase] = useState(() =>
@@ -27,11 +79,9 @@ export default function App() {
 
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path="/login"    element={<Login />} />
-        <Route path="/register" element={<Register />} />
-        <Route path="*"         element={<Navigate to="/login" replace />} />
-      </Routes>
+      <AuthProvider>
+        <AppRoutes />
+      </AuthProvider>
     </BrowserRouter>
   );
 }
