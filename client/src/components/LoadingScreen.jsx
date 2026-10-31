@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import '../styles/loading.css';
+import MusicButton from './MusicButton';
 
 export default function LoadingScreen({ onDone, durationMs = 5000 }) {
   useEffect(() => {
@@ -10,7 +11,9 @@ export default function LoadingScreen({ onDone, durationMs = 5000 }) {
   return (
     <div className="loading-wrapper">
       <div className="loading-overlay" />
-
+        <div className="loading-music-control">
+        <MusicButton />
+      </div>
       <div className="loading-content">
         <div className="loading-dots" aria-hidden="true">
           <span /><span /><span />

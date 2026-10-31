@@ -66,3 +66,10 @@
   text-shadow: 0 3px 14px rgba(0, 0, 0, 0.9);
   margin: 0;
 }
+
+.loading-music-control {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  z-index: 10;
+}
