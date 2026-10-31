@@ -11,6 +11,7 @@ import Leaderboard from './pages/Leaderboard';
 import { AuthProvider } from './context/AuthContext';
 import { MusicProvider } from './context/MusicContext';
 import useAuth from './context/useAuth';
+import Guide from './pages/Guide';
 
 const PHASE = { INTRO: 'intro', LOADING: 'loading', APP: 'app' };
 
@@ -49,7 +50,7 @@ function AppRoutes() {
         path="/guide"
         element={
           <Protected>
-            <div style={{ padding: 40, color: '#fff' }}>Guide – coming soon</div>
+            <Guide />
           </Protected>
         }
       />
