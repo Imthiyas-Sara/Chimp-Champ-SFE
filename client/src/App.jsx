@@ -12,6 +12,7 @@ import { AuthProvider } from './context/AuthContext';
 import { MusicProvider } from './context/MusicContext';
 import useAuth from './context/useAuth';
 import Guide from './pages/Guide';
+import Account from './pages/Account';
 
 const PHASE = { INTRO: 'intro', LOADING: 'loading', APP: 'app' };
 
@@ -66,7 +67,7 @@ function AppRoutes() {
         path="/account"
         element={
           <Protected>
-            <div style={{ padding: 40, color: '#fff' }}>Account – coming soon</div>
+            <Account />
           </Protected>
         }
       />

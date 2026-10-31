@@ -46,6 +46,18 @@ const userSchema = new mongoose.Schema(
       enum: ['Baby Monkey', 'Explorer Monkey', 'Warrior Monkey', 'Monkey King'],
       default: 'Baby Monkey',
     },
+
+    profileImage: {
+      type: String,
+      default: '',
+    },
+
+    missionsCompleted: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+
   },
   { timestamps: true }
 );
