@@ -69,7 +69,7 @@ export default function Game() {
       try {
         const data = await request('/api/scores', {
           method: 'POST',
-          body: { level, score },
+          body: { level, score, missionsCleared: finalMissions },
         });
         setFinalResult({
           outcome,
