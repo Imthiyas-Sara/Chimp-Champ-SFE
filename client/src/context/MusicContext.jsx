@@ -1,133 +1,73 @@
-// client/src/context/MusicContext.jsx
-import { useRef, useState, useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { request } from '../api/client';
 import MusicContext from './MusicContextValue';
 
-// Tiny silent WAV used to unlock the <audio> element during a user gesture
-// (browser autoplay policy requires a gesture before unmuted playback).
+const MUTE_PREF_KEY = 'chimp.music.muted';
 const SILENT_SRC =
   'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAgD4AAAB9AAACABAAZGF0YQAAAAA=';
 
-// Persist user's mute preference across reloads
-const MUTE_PREF_KEY = 'chimp.music.muted';
+function readMutePreference() {
+  try {
+    return localStorage.getItem(MUTE_PREF_KEY) === 'true';
+  } catch {
+    return false;
+  }
+}
+
+function saveMutePreference(value) {
+  try {
+    localStorage.setItem(MUTE_PREF_KEY, String(value));
+  } catch {
+    // Storage can be unavailable in private browsing.
+  }
+}
 
 export function MusicProvider({ children }) {
   const audioRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [isMuted, setIsMuted] = useState(() => {
-    try {
-      return localStorage.getItem(MUTE_PREF_KEY) === 'true';
-    } catch {
-      return false;
-    }
-  });
+  const [isMuted, setIsMuted] = useState(readMutePreference);
   const [loading, setLoading] = useState(false);
   const [src, setSrc] = useState(null);
 
-  // Keep the <audio> element in sync with state
   useEffect(() => {
-    if (audioRef.current) {
-      audioRef.current.muted = isMuted;
-    }
+    if (audioRef.current) audioRef.current.muted = isMuted;
   }, [isMuted]);
 
-  // Preload a track on mount so it's ready to play
-  useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      try {
-        const data = await request('/api/music/track?tag=relaxing');
-        if (cancelled) return;
-        setSrc(data.track.audio);
-        if (audioRef.current) {
-          audioRef.current.src = data.track.audio;
-          audioRef.current.muted = isMuted;
-          try {
-            await audioRef.current.play();
-            if (!cancelled) setIsPlaying(true);
-          } catch {
-            /* blocked — will start on first gesture below */
-          }
-        }
-      } catch (err) {
-        // eslint-disable-next-line no-console
-        console.warn('Preload track failed:', err.message);
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+  const loadTrack = useCallback(async () => {
+    const data = await request('/api/music/track?tag=relaxing');
+    const audioUrl = data?.track?.audio;
+    if (!audioUrl) throw new Error('Music API returned no audio URL');
+    setSrc(audioUrl);
+    return audioUrl;
   }, []);
-
-  // First user gesture anywhere unmutes and starts playback
-  useEffect(() => {
-    const unlock = async () => {
-      const audio = audioRef.current;
-      if (!audio) return;
-      audio.muted = isMuted;
-      try {
-        await audio.play();
-        setIsPlaying(true);
-      } catch {
-        /* still blocked */
-      }
-      document.removeEventListener('pointerdown', unlock);
-      document.removeEventListener('keydown', unlock);
-    };
-    document.addEventListener('pointerdown', unlock);
-    document.addEventListener('keydown', unlock);
-    return () => {
-      document.removeEventListener('pointerdown', unlock);
-      document.removeEventListener('keydown', unlock);
-    };
-  }, [isMuted]);
 
   const playMusic = useCallback(async () => {
     const audio = audioRef.current;
     if (!audio || loading || isPlaying) return;
 
+    setLoading(true);
     try {
       audio.muted = true;
       audio.src = SILENT_SRC;
-      await audio.play();
-    } catch {
-      /* continue */
-    }
+      await audio.play().catch(() => {});
 
-    if (!src) {
-      setLoading(true);
-      try {
-        const data = await request('/api/music/track?tag=relaxing');
-        setSrc(data.track.audio);
-        audio.src = data.track.audio;
-        audio.muted = isMuted;
-        await audio.play();
-        setIsPlaying(true);
-      } catch (err) {
-        // eslint-disable-next-line no-console
-        console.error('Music load failed:', err);
-      } finally {
-        setLoading(false);
-      }
-      return;
-    }
-
-    try {
-      audio.src = src;
+      const audioUrl = src || (await loadTrack());
+      audio.src = audioUrl;
       audio.muted = isMuted;
+      audio.load();
       await audio.play();
       setIsPlaying(true);
     } catch (err) {
-      // eslint-disable-next-line no-console
-      console.error('Resume failed:', err);
+      console.warn('Music playback failed:', err.message);
+      setIsPlaying(false);
+    } finally {
+      setLoading(false);
     }
-  }, [loading, isPlaying, src, isMuted]);
+  }, [isMuted, isPlaying, loadTrack, loading, src]);
 
   const pauseMusic = useCallback(() => {
-    const audio = audioRef.current;
-    if (audio && isPlaying) {
-      audio.pause();
+    if (audioRef.current && isPlaying) {
+      audioRef.current.pause();
       setIsPlaying(false);
     }
   }, [isPlaying]);
@@ -135,39 +75,29 @@ export function MusicProvider({ children }) {
   const toggleMute = useCallback(() => {
     const nextMuted = !isMuted;
     setIsMuted(nextMuted);
-    try {
-      localStorage.setItem(MUTE_PREF_KEY, String(nextMuted));
-    } catch {
-      /* storage blocked */
-    }
-    if (audioRef.current) {
-      audioRef.current.muted = nextMuted;
-    }
-    if (!isPlaying && !loading) {
-      playMusic();
-    }
-  }, [isMuted, isPlaying, loading, playMusic]);
+    saveMutePreference(nextMuted);
+    if (audioRef.current) audioRef.current.muted = nextMuted;
+  }, [isMuted]);
 
   const stopMusic = useCallback(() => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    audio.pause();
-    audio.currentTime = 0;
+    if (!audioRef.current) return;
+    audioRef.current.pause();
+    audioRef.current.currentTime = 0;
     setIsPlaying(false);
   }, []);
 
-  const value = {
-    isPlaying,
-    isMuted,
-    loading,
-    playMusic,
-    pauseMusic,
-    toggleMute,
-    stopMusic,
-  };
-
   return (
-    <MusicContext.Provider value={value}>
+    <MusicContext.Provider
+      value={{
+        isPlaying,
+        isMuted,
+        loading,
+        playMusic,
+        pauseMusic,
+        toggleMute,
+        stopMusic,
+      }}
+    >
       <audio ref={audioRef} loop preload="auto" />
       {children}
     </MusicContext.Provider>

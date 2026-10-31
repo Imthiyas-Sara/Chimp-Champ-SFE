@@ -1,15 +1,12 @@
 // client/src/context/AuthContext.jsx
 import {
-  createContext,
-  useContext,
   useState,
   useEffect,
   useCallback,
   useMemo,
 } from 'react';
 import { request } from '../api/client';
-
-const AuthContext = createContext(null);
+import AuthContext from './AuthContextValue';
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
@@ -22,7 +19,6 @@ export function AuthProvider({ children }) {
       return data.user;
     } catch (err) {
       if (err?.message && err.message !== 'Not authenticated') {
-        // eslint-disable-next-line no-console
         console.warn('AuthProvider /me failed:', err.message);
       }
       setUser(null);
@@ -68,7 +64,6 @@ export function AuthProvider({ children }) {
     try {
       await request('/api/auth/logout', { method: 'POST' });
     } catch (err) {
-      // eslint-disable-next-line no-console
       console.warn('Logout request failed (client state cleared anyway):', err);
     } finally {
       setUser(null);
@@ -89,12 +84,4 @@ export function AuthProvider({ children }) {
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
-}
-
-export function useAuth() {
-  const ctx = useContext(AuthContext);
-  if (!ctx) {
-    throw new Error('useAuth must be used inside <AuthProvider>');
-  }
-  return ctx;
 }

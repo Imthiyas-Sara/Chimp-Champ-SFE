@@ -6,8 +6,13 @@ import LoadingScreen from './components/LoadingScreen';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
-import { AuthProvider, useAuth } from './context/AuthContext';
 import Game from './pages/Game';
+import Leaderboard from './pages/Leaderboard';
+import { AuthProvider } from './context/AuthContext';
+import { MusicProvider } from './context/MusicContext';
+import useAuth from './context/useAuth';
+import Guide from './pages/Guide';
+import Account from './pages/Account';
 
 const PHASE = { INTRO: 'intro', LOADING: 'loading', APP: 'app' };
 
@@ -41,11 +46,20 @@ function AppRoutes() {
           </Protected>
         }
       />
+
       <Route
         path="/guide"
         element={
           <Protected>
-            <div style={{ padding: 40, color: '#fff' }}>Guide – coming soon</div>
+            <Guide />
+          </Protected>
+        }
+      />
+      <Route
+        path="/leaderboard"
+        element={
+          <Protected>
+            <Leaderboard />
           </Protected>
         }
       />
@@ -53,7 +67,7 @@ function AppRoutes() {
         path="/account"
         element={
           <Protected>
-            <div style={{ padding: 40, color: '#fff' }}>Account – coming soon</div>
+            <Account />
           </Protected>
         }
       />
@@ -74,14 +88,19 @@ export default function App() {
     setPhase(PHASE.APP);
   }, []);
 
-  if (phase === PHASE.INTRO) return <IntroVideo onFinish={goToLoading} />;
-  if (phase === PHASE.LOADING) return <LoadingScreen onDone={goToApp} />;
-
+  
   return (
-    <BrowserRouter>
-      <AuthProvider>
-        <AppRoutes />
-      </AuthProvider>
-    </BrowserRouter>
+    <MusicProvider>
+      {phase === PHASE.INTRO && <IntroVideo onFinish={goToLoading} />}
+      {phase === PHASE.LOADING && <LoadingScreen onDone={goToApp} />}
+      {phase === PHASE.APP && (
+        <BrowserRouter>
+          <AuthProvider>
+            <AppRoutes />
+          </AuthProvider>
+        </BrowserRouter>
+      )}
+    </MusicProvider>
   );
+
 }

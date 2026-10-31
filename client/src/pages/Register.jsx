@@ -1,8 +1,9 @@
 // client/src/pages/Register.jsx
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
+import useAuth from '../context/useAuth';
 import '../styles/auth.css';
+import MusicButton from '../components/MusicButton';
 
 export default function Register() {
   const { register } = useAuth();
@@ -36,6 +37,9 @@ export default function Register() {
 
   return (
     <div className="auth-bg">
+          <div className="auth-music-control">
+      <MusicButton />
+    </div>
       <form className="auth-card" onSubmit={handleSubmit} noValidate>
         <h1>Join the Jungle</h1>
         <p className="auth-subtitle">Create your Chimp Champ account</p>

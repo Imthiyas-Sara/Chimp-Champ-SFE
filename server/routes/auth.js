@@ -14,8 +14,60 @@ function sanitizeUser(user) {
     totalPoints: user.totalPoints,
     highestScores: user.highestScores,
     badge: user.badge,
+    profileImage: user.profileImage || '',
+    missionsCompleted: user.missionsCompleted || 0,
+    createdAt: user.createdAt,
   };
 }
+
+router.patch('/profile', requireAuth, async (req, res) => {
+  try {
+    const { username, profileImage } = req.body;
+    const user = await User.findById(req.user._id);
+
+    if (!user) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+
+    if (username !== undefined) {
+      const trimmed = String(username).trim();
+      if (trimmed.length < 3 || trimmed.length > 20) {
+        return res
+          .status(400)
+          .json({ message: 'Username must be 3–20 characters' });
+      }
+      // Check for conflict
+      if (trimmed !== user.username) {
+        const conflict = await User.findOne({ username: trimmed });
+        if (conflict) {
+          return res.status(409).json({ message: 'Username already in use' });
+        }
+        user.username = trimmed;
+      }
+    }
+
+    if (profileImage !== undefined) {
+      // Basic validation: only allow data:image/* URLs
+      if (profileImage && !profileImage.startsWith('data:image/')) {
+        return res.status(400).json({ message: 'Invalid image data' });
+      }
+      // Cap at ~1 MB base64 — beyond that, reject (prevents DB bloat)
+      if (profileImage && profileImage.length > 1_400_000) {
+        return res
+          .status(413)
+          .json({ message: 'Image too large (max ~1 MB)' });
+      }
+      user.profileImage = profileImage;
+    }
+
+    await user.save();
+
+    return res.json({ user: sanitizeUser(user) });
+  } catch (err) {
+    console.error('profile update error:', err);
+    return res.status(500).json({ message: 'Profile update failed' });
+  }
+});
 
 function regenerateSession(req) {
   return new Promise((resolve, reject) => {

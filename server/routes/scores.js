@@ -10,7 +10,7 @@ const VALID_LEVELS = ['easy', 'medium', 'hard'];
 // POST /api/scores  { level: 'easy'|'medium'|'hard', score: Number }
 router.post('/', requireAuth, async (req, res) => {
   try {
-    const { level, score } = req.body;
+    const { level, score, missionsCleared } = req.body;
 
     if (!VALID_LEVELS.includes(level)) {
       return res.status(400).json({ message: 'Invalid level' });
@@ -26,6 +26,9 @@ router.post('/', requireAuth, async (req, res) => {
       user.highestScores[level] = score;
     }
     user.totalPoints += score;
+    if (typeof missionsCleared === 'number' && missionsCleared > 0) {
+      user.missionsCompleted = (user.missionsCompleted || 0) + missionsCleared;
+    }
     user.updateBadge();
     await user.save();
 

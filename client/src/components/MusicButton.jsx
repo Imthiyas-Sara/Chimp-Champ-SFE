@@ -1,4 +1,3 @@
-// client/src/components/MusicButton.jsx
 import useMusic from '../context/useMusic';
 
 export default function MusicButton() {
@@ -7,13 +6,10 @@ export default function MusicButton() {
 
   const handleClick = () => {
     if (loading) return;
-
     if (!isPlaying) {
       playMusic();
       return;
     }
-
-    // Playing — toggle mute
     toggleMute();
   };
 
@@ -21,17 +17,17 @@ export default function MusicButton() {
   const title = loading
     ? 'Loading music…'
     : !isPlaying
-    ? 'Play music'
-    : isMuted
-    ? 'Unmute music'
-    : 'Mute music';
+      ? 'Play music'
+      : isMuted
+        ? 'Unmute music'
+        : 'Mute music';
 
   return (
     <button
       className="nav-icon-btn"
       onClick={handleClick}
-      onContextMenu={(e) => {
-        e.preventDefault();
+      onContextMenu={(event) => {
+        event.preventDefault();
         pauseMusic();
       }}
       disabled={loading}
