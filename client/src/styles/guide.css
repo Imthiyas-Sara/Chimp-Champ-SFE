@@ -1,0 +1,278 @@
+/* client/src/styles/guide.css */
+.guide-bg {
+  min-height: 100vh;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)),
+    url('/login-bg.jpg') center / cover no-repeat fixed;
+  padding-top: 96px;
+  padding-bottom: 64px;
+  color: #f5f5f5;
+}
+
+.guide-main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+/* ---------- Header ---------- */
+.guide-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.guide-title {
+  font-size: 3rem;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #fbbf24;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.85);
+  margin: 0 0 14px;
+}
+
+.guide-intro {
+  font-size: 1.7rem;
+  color: #e0e0e0;
+  line-height: 1.6;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* ---------- Sections ---------- */
+.guide-section {
+  background: rgba(20, 20, 20, 0.88);
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  padding: 32px;
+  margin-bottom: 28px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+.guide-section-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 1.8rem;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #fff;
+  margin: 0 0 22px;
+}
+
+.guide-section-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  background: #fbbf24;
+  color: #1a1a1a;
+  font-size: 1.5rem;
+  font-weight: 900;
+  border-radius: 12px;
+}
+
+.guide-section-note {
+  font-size: 1.5rem;
+  color: #d0d0d0;
+  margin: 0 0 22px;
+  line-height: 1.5;
+}
+
+/* ---------- Lists ---------- */
+.guide-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.guide-list li {
+  position: relative;
+  padding-left: 36px;
+  font-size: 1.35rem;
+  line-height: 1.55;
+  color: #e0e0e0;
+}
+
+.guide-list li::before {
+  content: '🍌';
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 1.35rem;
+}
+
+.guide-list-bullets li::before {
+  content: '✓';
+  color: #86efac;
+  font-weight: 900;
+  font-size: 1.3rem;
+  width: 20px;
+  left: 4px;
+}
+
+.guide-list strong {
+  color: #fbbf24;
+}
+
+/* ---------- Level summary ---------- */
+.guide-level-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.guide-level-item {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 22px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.guide-level-easy   { border-color: rgba(134, 239, 172, 0.45); }
+.guide-level-medium { border-color: rgba(251, 191, 36, 0.45); }
+.guide-level-hard   { border-color: rgba(248, 113, 113, 0.45); }
+
+.guide-level-emoji {
+  font-size: 2.4rem;
+  line-height: 1;
+}
+
+.guide-level-name {
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.guide-level-easy   .guide-level-name { color: #86efac; }
+.guide-level-medium .guide-level-name { color: #fbbf24; }
+.guide-level-hard   .guide-level-name { color: #f87171; }
+
+.guide-level-details {
+  font-size: 1.5rem;
+  color: #d0d0d0;
+  line-height: 1.4;
+}
+
+/* ---------- Badges ---------- */
+.guide-badges {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.guide-badge {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  align-items: center;
+  gap: 24px;
+  padding: 20px 24px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.guide-badge-baby     { border-color: rgba(134, 239, 172, 0.4); }
+.guide-badge-explorer { border-color: rgba(96, 165, 250, 0.4); }
+.guide-badge-warrior  { border-color: rgba(251, 191, 36, 0.4); }
+.guide-badge-king     { border-color: rgba(248, 113, 113, 0.4); }
+
+.guide-badge-image-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 120px;
+  height: 110px;
+}
+
+.guide-badge-image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.6));
+}
+
+.guide-badge-emoji {
+  font-size: 4rem;
+  line-height: 1;
+}
+
+.guide-badge-name {
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.guide-badge-baby     .guide-badge-name { color: #86efac; }
+.guide-badge-explorer .guide-badge-name { color: #60a5fa; }
+.guide-badge-warrior  .guide-badge-name { color: #fbbf24; }
+.guide-badge-king     .guide-badge-name { color: #f87171; }
+
+.guide-badge-range {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #e0e0e0;
+  margin-bottom: 6px;
+}
+
+.guide-badge-desc {
+  font-size: 1.25rem;
+  color: #b8b8b8;
+  line-height: 1.5;
+}
+
+/* ---------- CTA ---------- */
+.guide-cta {
+  text-align: center;
+  padding: 28px 24px;
+  background: rgba(251, 191, 36, 0.12);
+  border: 2px solid rgba(251, 191, 36, 0.4);
+  border-radius: 18px;
+}
+
+.guide-cta p {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fbbf24;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 700px) {
+  .guide-title { font-size: 2.2rem; letter-spacing: 2px; }
+  .guide-intro { font-size: 1.05rem; }
+  .guide-section { padding: 22px 20px; }
+  .guide-section-title { font-size: 1.35rem; gap: 12px; }
+  .guide-section-number { width: 38px; height: 38px; font-size: 1.2rem; }
+  .guide-list li { font-size: 1rem; padding-left: 30px; }
+  .guide-level-emoji { font-size: 2rem; }
+  .guide-level-name { font-size: 1.05rem; }
+  .guide-level-details { font-size: 0.9rem; }
+  .guide-badge {
+    grid-template-columns: 80px 1fr;
+    gap: 16px;
+    padding: 16px 18px;
+  }
+  .guide-badge-image-wrap { width: 80px; height: 80px; }
+  .guide-badge-emoji { font-size: 3rem; }
+  .guide-badge-name { font-size: 1.15rem; letter-spacing: 1px; }
+  .guide-badge-range { font-size: 0.95rem; }
+  .guide-badge-desc { font-size: 0.9rem; }
+  .guide-cta p { font-size: 1.05rem; }
+}
