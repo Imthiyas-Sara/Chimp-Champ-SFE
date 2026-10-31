@@ -1,5 +1,5 @@
 import { createContext } from 'react';
 
-const AuthContext = createContext(null);
+const MusicContext = createContext(null);
 
-export default AuthContext;
+export default MusicContext;

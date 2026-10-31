@@ -1,4 +1,6 @@
+// client/src/components/LoadingScreen.jsx
 import { useEffect } from 'react';
+import MusicButton from './MusicButton';
 import '../styles/loading.css';
 
 export default function LoadingScreen({ onDone, durationMs = 5000 }) {
@@ -11,7 +13,13 @@ export default function LoadingScreen({ onDone, durationMs = 5000 }) {
     <div className="loading-wrapper">
       <div className="loading-overlay" />
 
+      <div className="loading-music-control">
+        <MusicButton />
+      </div>
+
       <div className="loading-content">
+        <h1 className="loading-title">CHIMP CHAMP</h1>
+
         <div className="loading-dots" aria-hidden="true">
           <span /><span /><span />
         </div>

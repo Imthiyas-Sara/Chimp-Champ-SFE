@@ -130,6 +130,13 @@
   text-decoration: underline;
 }
 
+.auth-music-control {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 10;
+}
+
 @media (max-width: 600px) {
   .auth-card {
     padding: 32px 24px;

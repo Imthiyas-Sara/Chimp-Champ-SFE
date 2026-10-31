@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import useAuth from '../context/useAuth';
+import MusicButton from '../components/MusicButton';
 import '../styles/auth.css';
 
 export default function Login() {
@@ -31,6 +32,10 @@ export default function Login() {
 
   return (
     <div className="auth-bg">
+      <div className="auth-music-control">
+        <MusicButton />
+      </div>
+
       <form className="auth-card" onSubmit={handleSubmit} noValidate>
         <h1>Chimp Champ</h1>
         <p className="auth-subtitle">Log in to continue your climb</p>
