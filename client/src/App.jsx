@@ -88,16 +88,19 @@ export default function App() {
     setPhase(PHASE.APP);
   }, []);
 
-  if (phase === PHASE.INTRO) return <IntroVideo onFinish={goToLoading} />;
-  if (phase === PHASE.LOADING) return <LoadingScreen onDone={goToApp} />;
-
+  
   return (
-    <BrowserRouter>
-      <AuthProvider>
-        <MusicProvider>
-          <AppRoutes />
-        </MusicProvider>
-      </AuthProvider>
-    </BrowserRouter>
+    <MusicProvider>
+      {phase === PHASE.INTRO && <IntroVideo onFinish={goToLoading} />}
+      {phase === PHASE.LOADING && <LoadingScreen onDone={goToApp} />}
+      {phase === PHASE.APP && (
+        <BrowserRouter>
+          <AuthProvider>
+            <AppRoutes />
+          </AuthProvider>
+        </BrowserRouter>
+      )}
+    </MusicProvider>
   );
+
 }
