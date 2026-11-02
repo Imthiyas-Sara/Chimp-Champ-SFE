@@ -4,7 +4,7 @@
   background:
     linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.75)),
     url('/login-bg.jpg') center / cover no-repeat fixed;
-  padding-top: 96px; /* matches bigger navbar height */
+  padding-top: 96px;
 }
 
 /* ---------- Navbar ---------- */
@@ -43,8 +43,6 @@
   object-fit: contain;
   filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.6));
 }
-
-
 
 /* ---------- Nav links ---------- */
 .navbar-links {
@@ -85,7 +83,7 @@
   justify-content: center;
   width: 52px;
   height: 52px;
-  background: rgba(251, 191, 36, 0.18);      /* amber tint so icons are visible */
+  background: rgba(251, 191, 36, 0.18);
   border: 2px solid rgba(251, 191, 36, 0.55);
   border-radius: 50%;
   cursor: pointer;
@@ -105,39 +103,38 @@
   cursor: wait;
 }
 
-/* ---------- The actual icon image ---------- */
 .nav-icon {
   width: 30px;
   height: 30px;
   object-fit: contain;
   display: block;
-  /* In case the PNG icons are dark-on-transparent, this keeps them visible */
   filter: brightness(0) invert(1);
 }
 
 /* ---------- Main area ---------- */
 .dashboard-main {
-  max-width: 1320px;
+  max-width: 2000px;
   margin: 0 auto;
   padding: 56px 32px;
 }
 
 .dashboard-title {
   text-align: center;
-  font-size: 3.4rem;
+  font-size: 2.8rem;
   font-weight: 900;
   letter-spacing: 3px;
   text-transform: uppercase;
   color: #fff;
   text-shadow: 0 6px 24px rgba(0, 0, 0, 0.9);
-  margin: 0 0 56px;
+  margin: 0 0 28px;
 }
 
 /* ---------- Grid of three cards ---------- */
 .levels-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 36px;
+  gap: 5px;
+  align-items: stretch;
 }
 
 @media (max-width: 1000px) {
@@ -146,85 +143,83 @@
   }
 }
 
-/* ---------- Level cards ---------- */
+/* ---------- Level cards — image + play button ---------- */
 .level-card {
-  padding: 48px 36px;
-  background: rgba(20, 20, 20, 0.88);
-  border: 2px solid rgba(255, 255, 255, 0.14);
-  border-radius: 24px;
-  text-align: center;
-  backdrop-filter: blur(10px);
-  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.55);
-  transition:
-    transform 0.25s ease,
-    border-color 0.25s ease,
-    box-shadow 0.25s ease;
-}
-
-/* Each card gets its own accent glow on hover */
-.level-easy:hover {
-  transform: translateY(-10px);
-  border-color: rgba(134, 239, 172, 0.85);
-  box-shadow:
-    0 20px 60px rgba(0, 0, 0, 0.6),
-    0 0 40px rgba(134, 239, 172, 0.45);
-}
-
-.level-medium:hover {
-  transform: translateY(-10px);
-  border-color: rgba(251, 191, 36, 0.85);
-  box-shadow:
-    0 20px 60px rgba(0, 0, 0, 0.6),
-    0 0 40px rgba(251, 191, 36, 0.45);
-}
-
-.level-hard:hover {
-  transform: translateY(-10px);
-  border-color: rgba(248, 113, 113, 0.85);
-  box-shadow:
-    0 20px 60px rgba(0, 0, 0, 0.6),
-    0 0 40px rgba(248, 113, 113, 0.45);
-}
-
-.level-emoji {
-  font-size: 4rem;
-  margin-bottom: 12px;
-  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.6));
-}
-
-.level-name {
-  font-size: 2.4rem;
-  font-weight: 900;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  margin: 0 0 28px;
-  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.7);
-}
-
-.level-easy .level-name { color: #86efac; }
-.level-medium .level-name { color: #fbbf24; }
-.level-hard .level-name { color: #f87171; }
-
-.level-details {
-  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
   padding: 0;
-  margin: 0 0 36px;
-  color: #d4d4d4;
-  font-size: 1.9rem;
-  line-height: 2.1;
+  background: transparent;
+  border: none;
+  text-align: center;
+  height: 100%;
 }
 
-.level-play-btn {
+/* Push the play button to the bottom of the card */
+.level-card > .level-play-btn {
+  margin-top: auto;
+}
+
+/* ---------- Image — no box, uniform height across all levels ---------- */
+.level-image-wrap {
   width: 100%;
-  padding: 18px;
-  font-size: 1.4rem;
+  height: calc(100vh - 320px);
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease;
+}
+
+.level-image {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 16px 44px rgba(0, 0, 0, 0.7));
+  transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+/* ---------- Hover per level ---------- */
+.level-easy:hover .level-image-wrap {
+  transform: translateY(-10px);
+}
+
+.level-easy:hover .level-image {
+  filter: drop-shadow(0 20px 60px rgba(134, 239, 172, 0.55));
+}
+
+.level-medium:hover .level-image-wrap {
+  transform: translateY(-10px);
+}
+
+.level-medium:hover .level-image {
+  filter: drop-shadow(0 20px 60px rgba(251, 191, 36, 0.55));
+}
+
+.level-hard:hover .level-image-wrap {
+  transform: translateY(-10px);
+}
+
+.level-hard:hover .level-image {
+  filter: drop-shadow(0 20px 60px rgba(248, 113, 113, 0.55));
+}
+
+/* ---------- Play button — narrower and centered ---------- */
+.level-play-btn {
+  width: 65%;
+  margin: 0 auto;
+  padding: 12px;
+  font-size: 1.15rem;
   font-weight: 800;
-  letter-spacing: 3px;
+  letter-spacing: 2.5px;
   text-transform: uppercase;
   color: #1a1a1a;
   background: #fbbf24;
   border: none;
-  border-radius: 14px;
+  border-radius: 12px;
   cursor: pointer;
   transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
 }
@@ -250,13 +245,13 @@
     height: 76px;
   }
   .dashboard-bg { padding-top: 84px; }
-  .navbar-logo-img { width: 44px; height: 44px; }
+  .navbar-logo-img { height: 44px; }
   .navbar-links { gap: 18px; }
   .nav-link { font-size: 1rem; }
   .nav-icon-btn { width: 44px; height: 44px; }
   .nav-icon { width: 24px; height: 24px; }
   .dashboard-title { font-size: 2.2rem; letter-spacing: 2px; }
-  .level-card { padding: 36px 24px; }
-  .level-name { font-size: 1.9rem; }
-  .level-details { font-size: 1.1rem; }
+  .levels-grid { gap: 24px; }
+  .level-image-wrap { height: 240px; }
+  .level-play-btn { width: 80%; font-size: 1.15rem; padding: 14px; }
 }

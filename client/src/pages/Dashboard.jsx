@@ -7,27 +7,18 @@ import '../styles/dashboard.css';
 const LEVELS = [
   {
     id: 'easy',
-    emoji: '🌱',
     name: 'EASY',
-    missions: 5,
-    lives: 5,
-    timeText: 'No time limit',
+    image: '/easy.png',
   },
   {
     id: 'medium',
-    emoji: '🌴',
     name: 'MEDIUM',
-    missions: 5,
-    lives: 3,
-    timeText: '30 seconds per mission',
+    image: '/medium.png',
   },
   {
     id: 'hard',
-    emoji: '🌋',
     name: 'HARD',
-    missions: 5,
-    lives: 2,
-    timeText: '20 seconds per mission',
+    image: '/hard.png',
   },
 ];
 
@@ -36,7 +27,6 @@ export default function Dashboard() {
   const navigate = useNavigate();
 
   const handlePlay = (levelId) => {
-    // Route to /game/:level — page will be built next
     navigate(`/game/${levelId}`);
   };
 
@@ -50,14 +40,16 @@ export default function Dashboard() {
         <div className="levels-grid">
           {LEVELS.map((level) => (
             <div key={level.id} className={`level-card level-${level.id}`}>
-              <div className="level-emoji">{level.emoji}</div>
-              <h2 className="level-name">{level.name}</h2>
-
-              <ul className="level-details">
-                <li>{level.missions} missions</li>
-                <li>{level.lives} lives</li>
-                <li>{level.timeText}</li>
-              </ul>
+              <div className="level-image-wrap">
+                <img
+                  src={level.image}
+                  alt={`${level.name} level`}
+                  className="level-image"
+                  onError={(e) => {
+                    e.currentTarget.style.display = 'none';
+                  }}
+                />
+              </div>
 
               <button
                 className="level-play-btn"
