@@ -1,75 +1,252 @@
-/* ---------- Fullscreen background ---------- */
+/* client/src/styles/loading.css */
 
+/* ============================================================
+   FULLSCREEN BACKGROUND
+   ============================================================ */
 .loading-wrapper {
   position: relative;
   width: 100vw;
   height: 100vh;
-  background-image: url('/loading-monkey.jpg');
-  background-size: cover;        /* fills entire screen, crops if needed */
-  background-position: center;   /* keeps monkey/scene centered */
+  background-image: url('/login-bg.jpg');
+  background-size: cover;
+  background-position: center;
   background-repeat: no-repeat;
-  background-color: #0a0a0a;     /* fallback if image fails to load */
+  background-color: #0a0a0a;
   overflow: hidden;
 }
 
-/* ---------- Dark overlay so text stays readable on any photo ---------- */
+/* ============================================================
+   DARK OVERLAY — jungle-toned veil
+   ============================================================ */
 .loading-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.45);
+  background:
+    radial-gradient(circle at 30% 30%, rgba(34, 80, 40, 0.3), transparent 60%),
+    radial-gradient(circle at 70% 70%, rgba(80, 40, 10, 0.3), transparent 60%),
+    rgba(10, 15, 8, 0.55);
   z-index: 1;
 }
 
-/* ---------- Content on top of the background ---------- */
-.loading-content {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;     /* pin content near bottom, let image breathe */
-  height: 100%;
-  gap: 20px;
-  padding: 0 24px 80px;          /* 80px bottom padding so it's not glued to edge */
-  color: #fff;
-}
-
-/* ---------- Loading dots ---------- */
-.loading-dots span {
-  display: inline-block;
-  width: 16px;
-  height: 16px;
-  margin: 0 7px;
-  background: #fbbf24;
-  border-radius: 50%;
-  animation: bounce 1s infinite ease-in-out;
-  box-shadow: 0 0 12px rgba(251, 191, 36, 0.7);
-}
-
-.loading-dots span:nth-child(2) { animation-delay: 0.15s; }
-.loading-dots span:nth-child(3) { animation-delay: 0.3s; }
-
-@keyframes bounce {
-  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
-  40%           { transform: scale(1);   opacity: 1; }
-}
-
-/* ---------- Text ---------- */
-.loading-text {
-  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  font-size: 2.2rem;
-  font-weight: 800;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  text-align: center;
-  color: #ffffff;
-  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.9);
-  margin: 0;
-}
-
+/* ============================================================
+   MUSIC BUTTON — top-right
+   ============================================================ */
 .loading-music-control {
   position: absolute;
   top: 24px;
   right: 24px;
   z-index: 10;
+}
+
+/* ============================================================
+   CENTER — logo1.png, fluid size
+   ============================================================ */
+.loading-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  pointer-events: none;
+  padding: 0 16px;
+}
+
+.loading-logo {
+  /* Fluid sizing: 200px min, 45% of viewport preferred, 720px max */
+  width: clamp(200px, 45vw, 720px);
+  height: auto;
+  max-height: 70vh;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 70px rgba(0, 0, 0, 0.98));
+  animation: logo-float 3s ease-in-out infinite;
+}
+
+@keyframes logo-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+/* ============================================================
+   BOTTOM CENTER — dots + text
+   ============================================================ */
+.loading-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 16px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 0 24px;
+  pointer-events: none;
+}
+
+.loading-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(10px, 2vw, 14px);
+}
+
+.loading-dots span {
+  display: inline-block;
+  width: clamp(12px, 2vw, 18px);
+  height: clamp(12px, 2vw, 18px);
+  background: #b08d3a;
+  border-radius: 50%;
+  border: 2px solid #6b4f1f;
+  animation: bounce 1s infinite ease-in-out;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 0 12px rgba(245, 217, 122, 0.8);
+}
+
+.loading-dots span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.loading-dots span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes bounce {
+  0%, 80%, 100% {
+    transform: scale(0.6);
+    opacity: 0.4;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.loading-text {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(0.9rem, 2vw, 1.4rem);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-align: center;
+  color: #c9b896;
+  margin: 0;
+  text-shadow:
+    0 2px 12px rgba(0, 0, 0, 0.95),
+    0 0 20px rgba(0, 0, 0, 0.7);
+  max-width: 90vw;
+}
+
+/* ============================================================
+   KING.PNG — bottom-right, fluid size
+   ============================================================ */
+.loading-king {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  width: clamp(180px, 40vw, 700px);
+  height: auto;
+  max-width: 55vw;
+  max-height: 75vh;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 60px rgba(0, 0, 0, 0.95));
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* ============================================================
+   TABLET (≤1000px) — king shrinks, logo stays generous
+   ============================================================ */
+@media (max-width: 1000px) {
+  .loading-logo {
+    width: clamp(280px, 70vw, 700px);
+    max-height: 78vh;
+  }
+
+  .loading-king {
+    width: clamp(180px, 45vw, 500px);
+    max-width: 60vw;
+    max-height: 60vh;
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .loading-center {
+    padding: 0 20px;
+  }
+
+  .loading-bottom {
+    bottom: 12px;
+    gap: 14px;
+    padding: 0 20px;
+  }
+}
+
+/* ============================================================
+   MOBILE (≤700px)
+   ============================================================ */
+@media (max-width: 700px) {
+  .loading-logo {
+    width: clamp(220px, 85vw, 520px);
+    max-height: 60vh;
+  }
+
+  .loading-king {
+    width: clamp(100px, 30vw, 200px);
+    max-width: 35vw;
+    max-height: 32vh;
+    right: 8px;
+    bottom: 8px;
+  }
+
+  .loading-center {
+    padding: 0 12px;
+  }
+
+  .loading-bottom {
+    bottom: 8px;
+    gap: 10px;
+    padding: 0 12px;
+  }
+
+  .loading-text {
+    font-size: clamp(0.85rem, 3vw, 1.1rem);
+  }
+
+  .loading-dots span {
+    width: clamp(10px, 3vw, 14px);
+    height: clamp(10px, 3vw, 14px);
+  }
+}
+
+/* ============================================================
+   SHORT LANDSCAPE (≤500px tall) — hide king to free vertical space
+   ============================================================ */
+@media (max-height: 500px) {
+  .loading-king {
+    display: none;
+  }
+
+  .loading-logo {
+    max-height: 70vh;
+  }
+
+  .loading-bottom {
+    bottom: 6px;
+    gap: 8px;
+  }
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .loading-logo {
+    animation: none;
+  }
+
+  .loading-dots span {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
