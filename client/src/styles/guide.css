@@ -1,12 +1,18 @@
 /* client/src/styles/guide.css */
+
+/* ============================================================
+   BACKGROUND — jungle atmosphere
+   ============================================================ */
 .guide-bg {
   min-height: 100vh;
   background:
-    linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)),
+    radial-gradient(circle at 20% 20%, rgba(34, 80, 40, 0.5), transparent 60%),
+    radial-gradient(circle at 80% 80%, rgba(80, 40, 10, 0.5), transparent 60%),
+    linear-gradient(rgba(10, 25, 15, 0.7), rgba(5, 15, 8, 0.9)),
     url('/login-bg.jpg') center / cover no-repeat fixed;
   padding-top: 96px;
   padding-bottom: 64px;
-  color: #f5f5f5;
+  color: #f0e6d2;
 }
 
 .guide-main {
@@ -15,7 +21,9 @@
   padding: 32px 24px;
 }
 
-/* ---------- Header ---------- */
+/* ============================================================
+   HEADER
+   ============================================================ */
 .guide-header {
   text-align: center;
   margin-bottom: 40px;
@@ -24,66 +32,100 @@
 .guide-title {
   font-size: 3rem;
   font-weight: 900;
-  letter-spacing: 3px;
+  letter-spacing: 4px;
   text-transform: uppercase;
-  color: #fbbf24;
-  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.85);
+  color: #f5d97a;
+  font-family: Georgia, 'Times New Roman', serif;
+  text-shadow:
+    2px 2px 0 #4a2c10,
+    -1px -1px 0 rgba(0, 0, 0, 0.5),
+    0 4px 20px rgba(251, 191, 36, 0.4);
   margin: 0 0 14px;
 }
 
 .guide-intro {
-  font-size: 1.7rem;
-  color: #e0e0e0;
+  font-size: 1.4rem;
+  color: #c9b896;
   line-height: 1.6;
   max-width: 700px;
   margin: 0 auto;
+  font-style: italic;
+  font-family: Georgia, 'Times New Roman', serif;
 }
 
-/* ---------- Sections ---------- */
+/* ============================================================
+   SECTIONS — parchment cards
+   ============================================================ */
 .guide-section {
-  background: rgba(20, 20, 20, 0.88);
-  border: 2px solid rgba(255, 255, 255, 0.12);
-  border-radius: 20px;
-  padding: 32px;
+  background:
+    linear-gradient(135deg, rgba(45, 35, 20, 0.92), rgba(30, 25, 15, 0.92));
+  border: 3px solid #6b4f1f;
+  border-radius: 8px;
+  padding: 36px;
   margin-bottom: 28px;
   backdrop-filter: blur(10px);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  box-shadow:
+    0 8px 0 rgba(0, 0, 0, 0.35),
+    0 16px 40px rgba(0, 0, 0, 0.5),
+    inset 0 0 40px rgba(251, 191, 36, 0.06);
+  position: relative;
+}
+
+.guide-section::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px dashed rgba(251, 191, 36, 0.25);
+  border-radius: 4px;
+  pointer-events: none;
 }
 
 .guide-section-title {
   display: flex;
   align-items: center;
   gap: 16px;
-  font-size: 1.8rem;
+  font-size: 1.7rem;
   font-weight: 900;
-  letter-spacing: 1.5px;
+  letter-spacing: 2px;
   text-transform: uppercase;
-  color: #fff;
-  margin: 0 0 22px;
+  color: #f5d97a;
+  font-family: Georgia, 'Times New Roman', serif;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
+  margin: 0 0 24px;
+  position: relative;
+  z-index: 1;
 }
 
 .guide-section-number {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 46px;
-  height: 46px;
+  width: 48px;
+  height: 48px;
   flex-shrink: 0;
-  background: #fbbf24;
-  color: #1a1a1a;
+  background: #b08d3a;
+  color: #1a0f04;
   font-size: 1.5rem;
   font-weight: 900;
-  border-radius: 12px;
+  border-radius: 6px;
+  border: 2px solid #6b4f1f;
+  box-shadow: 0 3px 0 #6b4f1f;
+  font-family: Georgia, 'Times New Roman', serif;
 }
 
 .guide-section-note {
   font-size: 1.5rem;
-  color: #d0d0d0;
+  color: #c9b896;
   margin: 0 0 22px;
   line-height: 1.5;
+  font-style: italic;
+  position: relative;
+  z-index: 1;
 }
 
-/* ---------- Lists ---------- */
+/* ============================================================
+   LISTS
+   ============================================================ */
 .guide-list {
   list-style: none;
   padding: 0;
@@ -91,13 +133,15 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
+  position: relative;
+  z-index: 1;
 }
 
 .guide-list li {
   position: relative;
   padding-left: 36px;
-  font-size: 1.35rem;
-  line-height: 1.55;
+  font-size: 1.5rem;
+  line-height: 1.6;
   color: #e0e0e0;
 }
 
@@ -106,108 +150,131 @@
   position: absolute;
   left: 0;
   top: 0;
-  font-size: 1.35rem;
+  font-size: 1.5rem;
 }
 
 .guide-list-bullets li::before {
   content: '✓';
-  color: #86efac;
+  color: #c4d894;
   font-weight: 900;
-  font-size: 1.3rem;
+  font-size: 1.5rem;
   width: 20px;
   left: 4px;
 }
 
 .guide-list strong {
-  color: #fbbf24;
+  color: #f5d97a;
+  font-weight: 800;
 }
 
-/* ---------- Level summary ---------- */
+/* ============================================================
+   LEVEL SUMMARY — wood plaques
+   ============================================================ */
 .guide-level-summary {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-top: 26px;
+  gap: 14px;
+  margin-top: 28px;
+  position: relative;
+  z-index: 1;
 }
 
 .guide-level-item {
   display: flex;
   align-items: center;
   gap: 18px;
-  padding: 16px 22px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 2px solid rgba(255, 255, 255, 0.1);
+  padding: 18px 24px;
+  border-radius: 6px;
+  background:
+    linear-gradient(180deg, rgba(70, 55, 30, 0.55), rgba(30, 22, 12, 0.65));
+  border: 2px solid #6b4f1f;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.4),
+    0 2px 0 rgba(0, 0, 0, 0.3);
 }
 
-.guide-level-easy   { border-color: rgba(134, 239, 172, 0.45); }
-.guide-level-medium { border-color: rgba(251, 191, 36, 0.45); }
-.guide-level-hard   { border-color: rgba(248, 113, 113, 0.45); }
+.guide-level-easy   { border-color: #8b9b5a; }
+.guide-level-medium { border-color: #b08d3a; }
+.guide-level-hard   { border-color: #a05840; }
 
 .guide-level-emoji {
   font-size: 2.4rem;
   line-height: 1;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
 }
 
 .guide-level-name {
-  font-size: 1.5rem;
+  font-size: 1.4rem;
   font-weight: 900;
-  letter-spacing: 1.5px;
+  letter-spacing: 2px;
   text-transform: uppercase;
-  margin-bottom: 4px;
+  font-family: Georgia, 'Times New Roman', serif;
+  margin-bottom: 6px;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
 }
 
-.guide-level-easy   .guide-level-name { color: #86efac; }
-.guide-level-medium .guide-level-name { color: #fbbf24; }
-.guide-level-hard   .guide-level-name { color: #f87171; }
+.guide-level-easy   .guide-level-name { color: #c4d894; }
+.guide-level-medium .guide-level-name { color: #f5d97a; }
+.guide-level-hard   .guide-level-name { color: #ffb8a8; }
 
 .guide-level-details {
   font-size: 1.5rem;
-  color: #d0d0d0;
-  line-height: 1.4;
+  color: #c9b896;
+  line-height: 1.5;
 }
 
-/* ---------- Badges ---------- */
+/* ============================================================
+   BADGES — wood plaques with jungle tones
+   ============================================================ */
 .guide-badges {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  position: relative;
+  z-index: 1;
 }
 
 .guide-badge {
   display: grid;
-  grid-template-columns: 120px 1fr;
+  grid-template-columns: 140px 1fr;
   align-items: center;
   gap: 24px;
-  padding: 20px 24px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 2px solid rgba(255, 255, 255, 0.1);
+  padding: 22px 26px;
+  border-radius: 6px;
+  background:
+    linear-gradient(180deg, rgba(70, 55, 30, 0.55), rgba(30, 22, 12, 0.65));
+  border: 2px solid #6b4f1f;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.4),
+    0 2px 0 rgba(0, 0, 0, 0.3);
 }
 
-.guide-badge-baby     { border-color: rgba(134, 239, 172, 0.4); }
-.guide-badge-explorer { border-color: rgba(96, 165, 250, 0.4); }
-.guide-badge-warrior  { border-color: rgba(251, 191, 36, 0.4); }
-.guide-badge-king     { border-color: rgba(248, 113, 113, 0.4); }
+.guide-badge-baby     { border-color: #8b9b5a; }
+.guide-badge-explorer { border-color: #7a9bc4; }
+.guide-badge-warrior  { border-color: #b08d3a; }
+.guide-badge-king     { border-color: #a05840; }
 
 .guide-badge-image-wrap {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 120px;
-  height: 110px;
+  width: 140px;
+  height: 120px;
 }
 
 .guide-badge-image {
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.6));
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.7));
 }
 
 .guide-badge-emoji {
-  font-size: 4rem;
+  font-size: 4.5rem;
   line-height: 1;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
 }
 
 .guide-badge-name {
@@ -215,64 +282,145 @@
   font-weight: 900;
   letter-spacing: 2px;
   text-transform: uppercase;
-  margin-bottom: 4px;
+  font-family: Georgia, 'Times New Roman', serif;
+  margin-bottom: 6px;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
 }
 
-.guide-badge-baby     .guide-badge-name { color: #86efac; }
-.guide-badge-explorer .guide-badge-name { color: #60a5fa; }
-.guide-badge-warrior  .guide-badge-name { color: #fbbf24; }
-.guide-badge-king     .guide-badge-name { color: #f87171; }
+.guide-badge-baby     .guide-badge-name { color: #c4d894; }
+.guide-badge-explorer .guide-badge-name { color: #a8c4e0; }
+.guide-badge-warrior  .guide-badge-name { color: #f5d97a; }
+.guide-badge-king     .guide-badge-name { color: #ffb8a8; }
 
 .guide-badge-range {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #e0e0e0;
-  margin-bottom: 6px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #f0e6d2;
+  margin-bottom: 8px;
 }
 
 .guide-badge-desc {
   font-size: 1.25rem;
-  color: #b8b8b8;
-  line-height: 1.5;
+  color: #c9b896;
+  line-height: 1.55;
+  font-style: italic;
 }
 
-/* ---------- CTA ---------- */
+/* ============================================================
+   CTA — warm glow panel
+   ============================================================ */
 .guide-cta {
   text-align: center;
-  padding: 28px 24px;
-  background: rgba(251, 191, 36, 0.12);
-  border: 2px solid rgba(251, 191, 36, 0.4);
-  border-radius: 18px;
+  padding: 32px 28px;
+  background:
+    linear-gradient(135deg, rgba(107, 79, 31, 0.35), rgba(70, 55, 30, 0.5));
+  border: 3px solid #b08d3a;
+  border-radius: 8px;
+  box-shadow:
+    0 8px 0 rgba(0, 0, 0, 0.35),
+    0 0 40px rgba(251, 191, 36, 0.2),
+    inset 0 0 40px rgba(251, 191, 36, 0.08);
+  position: relative;
+}
+
+.guide-cta::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px dashed rgba(251, 191, 36, 0.35);
+  border-radius: 4px;
+  pointer-events: none;
 }
 
 .guide-cta p {
   font-size: 1.5rem;
-  font-weight: 700;
-  color: #fbbf24;
+  font-weight: 800;
+  color: #f5d97a;
   margin: 0;
   line-height: 1.5;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
+  position: relative;
+  z-index: 1;
 }
 
-/* ---------- Mobile ---------- */
+/* ============================================================
+   MOBILE
+   ============================================================ */
 @media (max-width: 700px) {
-  .guide-title { font-size: 2.2rem; letter-spacing: 2px; }
-  .guide-intro { font-size: 1.05rem; }
-  .guide-section { padding: 22px 20px; }
-  .guide-section-title { font-size: 1.35rem; gap: 12px; }
-  .guide-section-number { width: 38px; height: 38px; font-size: 1.2rem; }
-  .guide-list li { font-size: 1rem; padding-left: 30px; }
-  .guide-level-emoji { font-size: 2rem; }
-  .guide-level-name { font-size: 1.05rem; }
-  .guide-level-details { font-size: 0.9rem; }
-  .guide-badge {
-    grid-template-columns: 80px 1fr;
-    gap: 16px;
-    padding: 16px 18px;
+  .guide-title {
+    font-size: 2.2rem;
+    letter-spacing: 2px;
   }
-  .guide-badge-image-wrap { width: 80px; height: 80px; }
-  .guide-badge-emoji { font-size: 3rem; }
-  .guide-badge-name { font-size: 1.15rem; letter-spacing: 1px; }
-  .guide-badge-range { font-size: 0.95rem; }
-  .guide-badge-desc { font-size: 0.9rem; }
-  .guide-cta p { font-size: 1.05rem; }
+  .guide-intro {
+    font-size: 1.05rem;
+  }
+  .guide-section {
+    padding: 26px 22px;
+  }
+  .guide-section-title {
+    font-size: 1.35rem;
+    gap: 14px;
+    letter-spacing: 1.5px;
+  }
+  .guide-section-number {
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+  }
+  .guide-section-note {
+    font-size: 1rem;
+  }
+  .guide-list li {
+    font-size: 1rem;
+    padding-left: 30px;
+  }
+  .guide-level-emoji {
+    font-size: 2rem;
+  }
+  .guide-level-name {
+    font-size: 1.15rem;
+    letter-spacing: 1.5px;
+  }
+  .guide-level-details {
+    font-size: 0.95rem;
+  }
+  .guide-badge {
+    grid-template-columns: 90px 1fr;
+    gap: 16px;
+    padding: 18px 20px;
+  }
+  .guide-badge-image-wrap {
+    width: 90px;
+    height: 90px;
+  }
+  .guide-badge-emoji {
+    font-size: 3rem;
+  }
+  .guide-badge-name {
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+  }
+  .guide-badge-range {
+    font-size: 0.95rem;
+  }
+  .guide-badge-desc {
+    font-size: 0.92rem;
+  }
+  .guide-cta p {
+    font-size: 1.05rem;
+  }
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
