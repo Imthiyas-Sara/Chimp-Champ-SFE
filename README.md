@@ -80,7 +80,7 @@ Players can watch the introductory video or skip directly to the next screen. Af
 |---|---|---|---|
 | Easy | No time limit | 5 | 5 |
 | Medium | 30 seconds | 3 | 5 |
-| Hard | 10 seconds | 2 | 5 |
+| Hard | 20 seconds | 2 | 5 |
 
 *These are the initial planned game settings and may be adjusted during testing.*
 
