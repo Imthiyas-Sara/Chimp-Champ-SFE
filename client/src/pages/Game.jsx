@@ -12,7 +12,7 @@ const LEVELS = {
   hard: { missions: 5, lives: 2, time: 20, pointsPerCorrect: 100 },
 };
 
-const PASS_THRESHOLD = 3; // need 3+ cleared missions to pass
+const PASS_THRESHOLD = 3;
 
 const BANANA_URL = 'https://marcconrad.com/uob/banana/api.php';
 
@@ -56,8 +56,9 @@ export default function Game() {
   }, []);
 
   // Single outcome decision: 3+ cleared missions = complete, otherwise failed.
+  // finalScore is passed explicitly so the last mission's points are included.
   const endGame = useCallback(
-    async (finalLives, finalMissions) => {
+    async (finalLives, finalMissions, finalScore) => {
       clearTimer();
       clearRetry();
 
@@ -69,12 +70,12 @@ export default function Game() {
       try {
         const data = await request('/api/scores', {
           method: 'POST',
-          body: { level, score, missionsCleared: finalMissions },
+          body: { level, score: finalScore, missionsCleared: finalMissions },
         });
         setFinalResult({
           outcome,
           user: data.user,
-          score,
+          score: finalScore,
           timeTaken,
           missionsCleared: finalMissions,
           livesLeft: finalLives,
@@ -86,7 +87,7 @@ export default function Game() {
         setFinalResult({
           outcome,
           user,
-          score,
+          score: finalScore,
           timeTaken,
           missionsCleared: finalMissions,
           livesLeft: finalLives,
@@ -95,7 +96,7 @@ export default function Game() {
       }
       setPhase('over');
     },
-    [clearRetry, clearTimer, level, score, user, refreshUser]
+    [clearRetry, clearTimer, level, user, refreshUser]
   );
 
   const fetchPuzzle = useCallback(async () => {
@@ -136,13 +137,12 @@ export default function Game() {
 
   const advanceMission = useCallback(() => {
     if (mission >= config.missions) {
-      // Last mission cleared → always at least 5 cleared → complete
-      endGame(lives, missionsCleared);
+      endGame(lives, missionsCleared, score);
       return;
     }
     setMission((m) => m + 1);
     fetchPuzzle();
-  }, [config.missions, endGame, fetchPuzzle, lives, mission, missionsCleared]);
+  }, [config.missions, endGame, fetchPuzzle, lives, mission, missionsCleared, score]);
 
   const handleTimeUp = useCallback(() => {
     clearTimer();
@@ -151,13 +151,13 @@ export default function Game() {
 
     if (nextLives <= 0) {
       setFeedback('⏰ Time up! No bananas left!');
-      setTimeout(() => endGame(0, missionsCleared), 1200);
+      setTimeout(() => endGame(0, missionsCleared, score), 1200);
       return;
     }
 
     setFeedback('⏰ Time up! Lost a banana. Next puzzle…');
     setTimeout(() => advanceMission(), 1200);
-  }, [advanceMission, clearTimer, endGame, lives, missionsCleared]);
+  }, [advanceMission, clearTimer, endGame, lives, missionsCleared, score]);
 
   /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
@@ -169,7 +169,6 @@ export default function Game() {
       navigate('/dashboard', { replace: true });
       return;
     }
-    // The route may reuse this component when only the level parameter changes.
     setMission(1);
     setMissionsCleared(0);
     setLives(config.lives);
@@ -225,13 +224,14 @@ export default function Game() {
       clearTimer();
 
       const nextMissions = missionsCleared + 1;
-      setScore((s) => s + config.pointsPerCorrect);
+      const nextScore = score + config.pointsPerCorrect; // compute synchronously
+      setScore(nextScore);
       setMissionsCleared(nextMissions);
       setFeedback(`🍌 Bananas collected! +${config.pointsPerCorrect}`);
 
       setTimeout(() => {
         if (mission >= config.missions) {
-          endGame(lives, nextMissions);
+          endGame(lives, nextMissions, nextScore);
           return;
         }
         setMission((m) => m + 1);
@@ -249,7 +249,7 @@ export default function Game() {
 
     if (nextLives <= 0) {
       clearTimer();
-      setTimeout(() => endGame(0, missionsCleared), 900);
+      setTimeout(() => endGame(0, missionsCleared, score), 900);
     }
   };
 
@@ -275,12 +275,18 @@ export default function Game() {
       <div className="game-hud">
         <div className="hud-item">
           <span className="hud-label">Mission</span>
-          <span className="hud-value">{mission} / {config.missions}</span>
+          <span className="hud-value">
+            {mission} / {config.missions}
+          </span>
         </div>
         {config.time != null && (
           <div className="hud-item">
             <img src="/clock.png" alt="" className="hud-icon" />
-            <span className={`hud-value ${timeLeft != null && timeLeft <= 5 ? 'hud-danger' : ''}`}>
+            <span
+              className={`hud-value ${
+                timeLeft != null && timeLeft <= 5 ? 'hud-danger' : ''
+              }`}
+            >
               {timeLeft}s
             </span>
           </div>
@@ -314,7 +320,11 @@ export default function Game() {
         ) : (
           <>
             <div className="puzzle-card">
-              <img src={puzzle.question} alt="Puzzle challenge" className="puzzle-image" />
+              <img
+                src={puzzle.question}
+                alt="Puzzle challenge"
+                className="puzzle-image"
+              />
             </div>
             <form className="answer-form" onSubmit={submitAnswer}>
               <label htmlFor="answer-input" className="answer-label">
@@ -332,7 +342,11 @@ export default function Game() {
                 autoFocus
                 disabled={phase !== 'playing'}
               />
-              <button className="game-btn" type="submit" disabled={phase !== 'playing'}>
+              <button
+                className="game-btn"
+                type="submit"
+                disabled={phase !== 'playing'}
+              >
                 Enter
               </button>
             </form>
