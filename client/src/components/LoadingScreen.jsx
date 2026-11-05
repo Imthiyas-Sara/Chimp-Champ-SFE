@@ -15,7 +15,6 @@ export default function LoadingScreen({ onDone, durationMs = 5000 }) {
         <MusicButton />
       </div>
       <div className="loading-content">
-        <h1 className="loading-title">CHIMP CHAMP</h1>
         <div className="loading-dots" aria-hidden="true">
           <span />
           <span />

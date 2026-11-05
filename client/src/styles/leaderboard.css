@@ -1,46 +1,60 @@
 /* client/src/styles/leaderboard.css */
+
+/* ============================================================
+   BACKGROUND — jungle atmosphere
+   ============================================================ */
 .lb-bg {
   min-height: 100vh;
   background:
-    linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.78)),
+    radial-gradient(circle at 20% 20%, rgba(34, 80, 40, 0.5), transparent 60%),
+    radial-gradient(circle at 80% 80%, rgba(80, 40, 10, 0.5), transparent 60%),
+    linear-gradient(rgba(10, 25, 15, 0.7), rgba(5, 15, 8, 0.9)),
     url('/login-bg.jpg') center / cover no-repeat fixed;
   padding-top: 96px;
   padding-bottom: 48px;
-  color: #f5f5f5;
+  color: #f0e6d2;
 }
 
 .lb-main {
-  max-width: 1000px;
+  max-width: 1100px;
   margin: 0 auto;
   padding: 32px 24px;
 }
 
-/* ---------- Header ---------- */
+/* ============================================================
+   HEADER
+   ============================================================ */
 .lb-header {
   text-align: center;
   margin-bottom: 36px;
 }
 
 .lb-title {
-  font-size: 3.4rem;
+  font-size: 3rem;
   font-weight: 900;
-  letter-spacing: 3px;
+  letter-spacing: 4px;
   text-transform: uppercase;
-  color: #fbbf24;
-  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.85);
+  color: #f5d97a;
+  font-family: Georgia, 'Times New Roman', serif;
+  text-shadow:
+    2px 2px 0 #4a2c10,
+    -1px -1px 0 rgba(0, 0, 0, 0.5),
+    0 4px 20px rgba(251, 191, 36, 0.4);
   margin: 0 0 14px;
 }
 
 .lb-subtitle {
-  font-size: 1.9rem;
-  color: #f0f0f0;
+  font-size: 1.3rem;
+  color: #c9b896;
   margin: 0;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+  font-weight: 500;
+  font-style: italic;
+  font-family: Georgia, 'Times New Roman', serif;
 }
 
-/* ---------- Tabs ---------- */
+/* ============================================================
+   TABS — chunky wood buttons
+   ============================================================ */
 .lb-tabs {
   display: flex;
   justify-content: center;
@@ -49,38 +63,67 @@
 }
 
 .lb-tab {
-  padding: 16px 34px;
-  font-size: 1.25rem;
-  font-weight: 800;
-  letter-spacing: 1.5px;
+  padding: 14px 30px;
+  font-size: 1.05rem;
+  font-weight: 900;
+  letter-spacing: 2px;
   text-transform: uppercase;
-  background: rgba(255, 255, 255, 0.08);
-  color: #b8b8b8;
-  border: 2px solid rgba(255, 255, 255, 0.15);
-  border-radius: 999px;
+  background: rgba(20, 12, 6, 0.6);
+  color: #c9b896;
+  border: 2px solid #6b4f1f;
+  border-radius: 6px;
   cursor: pointer;
-  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.4);
+  transition: transform 0.1s, box-shadow 0.1s, background 0.15s, color 0.15s;
 }
 
 .lb-tab:hover {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.15);
+  color: #f5d97a;
+  background: rgba(20, 12, 6, 0.8);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.4);
+}
+
+.lb-tab:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.4);
 }
 
 .lb-tab.active {
-  background: #fbbf24;
-  color: #1a1a1a;
-  border-color: #fbbf24;
+  background: #b08d3a;
+  color: #1a0f04;
+  border-color: #6b4f1f;
+  box-shadow: 0 3px 0 #6b4f1f;
 }
 
-/* ---------- Personal ---------- */
+.lb-tab:focus-visible {
+  outline: 3px solid #f5d97a;
+  outline-offset: 3px;
+}
+
+/* ============================================================
+   PERSONAL — parchment card
+   ============================================================ */
 .lb-personal {
-  background: rgba(20, 20, 20, 0.9);
-  border: 2px solid rgba(255, 255, 255, 0.12);
-  border-radius: 20px;
+  background:
+    linear-gradient(135deg, rgba(45, 35, 20, 0.92), rgba(30, 25, 15, 0.92));
+  border: 3px solid #6b4f1f;
+  border-radius: 8px;
   padding: 32px;
-  backdrop-filter: blur(10px);
-  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.55);
+  box-shadow:
+    0 8px 0 rgba(0, 0, 0, 0.35),
+    0 16px 40px rgba(0, 0, 0, 0.5),
+    inset 0 0 40px rgba(251, 191, 36, 0.06);
+  position: relative;
+}
+
+.lb-personal::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px dashed rgba(251, 191, 36, 0.25);
+  border-radius: 4px;
+  pointer-events: none;
 }
 
 .personal-header {
@@ -88,38 +131,60 @@
   justify-content: space-between;
   align-items: center;
   margin-bottom: 26px;
+  position: relative;
+  z-index: 1;
+  gap: 16px;
 }
 
 .personal-header h2 {
-  font-size: 1.55rem;
-  font-weight: 800;
-  color: #d0d0d0;
-  letter-spacing: 1.8px;
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: #a8916a;
+  letter-spacing: 2.5px;
   text-transform: uppercase;
   margin: 0;
 }
 
 .lb-refresh {
-  padding: 10px 20px;
-  background: rgba(255, 255, 255, 0.1);
-  color: #fbbf24;
-  border: 1px solid rgba(251, 191, 36, 0.4);
-  border-radius: 999px;
-  font-size: 1rem;
-  font-weight: 700;
+  padding: 10px 18px;
+  background: rgba(20, 12, 6, 0.6);
+  color: #f5d97a;
+  border: 2px solid #6b4f1f;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
   cursor: pointer;
-  transition: background 0.15s;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.4);
+  transition: transform 0.1s, box-shadow 0.1s, background 0.15s;
 }
 
 .lb-refresh:hover {
-  background: rgba(251, 191, 36, 0.2);
+  background: rgba(20, 12, 6, 0.8);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.4);
 }
 
-/* ---------- Personal — horizontal rectangle rows ---------- */
+.lb-refresh:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.4);
+}
+
+.lb-refresh:focus-visible {
+  outline: 3px solid #f5d97a;
+  outline-offset: 3px;
+}
+
+/* ============================================================
+   PERSONAL — horizontal rectangle rows (wood plaques)
+   ============================================================ */
 .personal-rows {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
+  position: relative;
+  z-index: 1;
 }
 
 .personal-row {
@@ -127,186 +192,276 @@
   grid-template-columns: 1fr auto auto;
   align-items: center;
   gap: 28px;
-  padding: 24px 32px;
-  min-height: 100px;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 2px solid rgba(255, 255, 255, 0.12);
-  transition: transform 0.15s ease, border-color 0.15s ease,
-    background 0.15s ease;
+  padding: 22px 28px;
+  min-height: 96px;
+  border-radius: 6px;
+  background:
+    linear-gradient(180deg, rgba(70, 55, 30, 0.6), rgba(30, 22, 12, 0.7));
+  border: 2px solid #6b4f1f;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.4),
+    0 2px 0 rgba(0, 0, 0, 0.3);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .personal-row:hover {
-  transform: translateX(6px);
-  background: rgba(255, 255, 255, 0.08);
+  transform: translateX(4px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.4),
+    0 4px 0 rgba(0, 0, 0, 0.35);
 }
 
-.personal-row-easy   { border-color: rgba(134, 239, 172, 0.5); }
-.personal-row-medium { border-color: rgba(251, 191, 36, 0.5); }
-.personal-row-hard   { border-color: rgba(248, 113, 113, 0.5); }
+.personal-row-easy   { border-color: #8b9b5a; }
+.personal-row-medium { border-color: #b08d3a; }
+.personal-row-hard   { border-color: #a05840; }
 
 .personal-row-name {
   display: flex;
   align-items: center;
-  gap: 16px;
-  font-size: 2rem;
+  gap: 14px;
+  font-size: 1.9rem;
   font-weight: 900;
   letter-spacing: 3px;
   text-transform: uppercase;
+  font-family: Georgia, 'Times New Roman', serif;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
 }
 
-.personal-row-easy   .personal-row-name { color: #86efac; }
-.personal-row-medium .personal-row-name { color: #fbbf24; }
-.personal-row-hard   .personal-row-name { color: #f87171; }
+.personal-row-easy   .personal-row-name { color: #c4d894; }
+.personal-row-medium .personal-row-name { color: #f5d97a; }
+.personal-row-hard   .personal-row-name { color: #ffb8a8; }
 
 .personal-row-emoji {
-  font-size: 3rem;
+  font-size: 2.6rem;
   line-height: 1;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
 }
 
 .personal-row-label {
-  font-size: 1.1rem;
-  color: #b8b8b8;
+  font-size: 1rem;
+  color: #a8916a;
   text-transform: uppercase;
   letter-spacing: 2px;
-  font-weight: 700;
+  font-weight: 800;
   text-align: center;
   white-space: nowrap;
 }
 
 .personal-row-score {
-  font-size: 3.4rem;
+  font-size: 3rem;
   font-weight: 900;
-  color: #fff;
-  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.75);
+  color: #f5d97a;
+  text-shadow:
+    2px 2px 0 rgba(0, 0, 0, 0.6),
+    0 0 20px rgba(251, 191, 36, 0.3);
   min-width: 120px;
   text-align: right;
   line-height: 1;
 }
 
-/* ---------- Global ---------- */
+/* ============================================================
+   GLOBAL — parchment card
+   ============================================================ */
 .lb-global {
-  background: rgba(20, 20, 20, 0.88);
-  border: 2px solid rgba(255, 255, 255, 0.12);
-  border-radius: 20px;
-  padding: 24px;
-  backdrop-filter: blur(10px);
-  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.55);
+  background:
+    linear-gradient(135deg, rgba(45, 35, 20, 0.92), rgba(30, 25, 15, 0.92));
+  border: 3px solid #6b4f1f;
+  border-radius: 8px;
+  padding: 28px;
+  box-shadow:
+    0 8px 0 rgba(0, 0, 0, 0.35),
+    0 16px 40px rgba(0, 0, 0, 0.5),
+    inset 0 0 40px rgba(251, 191, 36, 0.06);
+  position: relative;
+}
+
+.lb-global::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px dashed rgba(251, 191, 36, 0.25);
+  border-radius: 4px;
+  pointer-events: none;
 }
 
 .lb-status,
 .lb-error {
   text-align: center;
   padding: 32px 0;
-  font-size: 1.25rem;
-  color: #b8b8b8;
+  font-size: 1.15rem;
+  color: #c9b896;
+  font-style: italic;
+  position: relative;
+  z-index: 1;
 }
 
 .lb-error {
-  color: #fca5a5;
+  color: #ff9b8f;
 }
 
 .ranking-table {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  position: relative;
+  z-index: 1;
 }
 
+/* ---------- Ranking grid: rank | player | badge | points ---------- */
 .ranking-head,
 .ranking-row {
   display: grid;
-  grid-template-columns: 70px 1fr 1fr 140px;
+  grid-template-columns: 90px minmax(180px, 1fr) minmax(320px, 2fr) 140px;
   align-items: center;
-  gap: 16px;
-  padding: 18px 20px;
-  border-radius: 12px;
+  column-gap: 24px;
+  padding: 16px 24px;
+  border-radius: 4px;
 }
 
 .ranking-head {
-  background: rgba(255, 255, 255, 0.04);
-  font-size: 0.95rem;
-  letter-spacing: 1.2px;
+  background: rgba(20, 12, 6, 0.5);
+  border: 2px solid #6b4f1f;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
   text-transform: uppercase;
-  color: #b8b8b8;
-  font-weight: 700;
+  color: #a8916a;
+  font-weight: 900;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.4);
 }
 
 .ranking-row {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  transition: background 0.15s;
+  background: rgba(70, 55, 30, 0.25);
+  border: 2px solid rgba(107, 79, 31, 0.5);
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
 }
 
 .ranking-row:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(70, 55, 30, 0.5);
+  border-color: #8b6b2a;
+  transform: translateX(3px);
 }
 
 .ranking-me {
-  background: rgba(251, 191, 36, 0.15);
-  border-color: rgba(251, 191, 36, 0.5);
-  box-shadow: 0 0 20px rgba(251, 191, 36, 0.15);
+  background:
+    linear-gradient(180deg, rgba(107, 79, 31, 0.7), rgba(70, 55, 30, 0.8));
+  border-color: #b08d3a;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    0 0 20px rgba(245, 217, 122, 0.2);
 }
 
+/* ---------- Rank ---------- */
 .col-rank {
-  font-size: 1.5rem;
+  font-size: 2rem;
   font-weight: 900;
-  color: #fbbf24;
+  color: #f5d97a;
   text-align: center;
+  font-family: Georgia, 'Times New Roman', serif;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
 }
 
+/* ---------- Player name ---------- */
 .col-player {
-  font-size: 1.4rem;
+  font-size: 2rem;
   font-weight: 700;
-  color: #fff;
+  color: #f0e6d2;
   display: flex;
   align-items: center;
   gap: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
 }
 
 .you-tag {
-  font-size: 0.8rem;
-  background: #fbbf24;
-  color: #1a1a1a;
+  font-size: 0.75rem;
+  background: #b08d3a;
+  color: #1a0f04;
   padding: 3px 10px;
-  border-radius: 6px;
+  border-radius: 4px;
   font-weight: 900;
-  letter-spacing: 0.5px;
+  letter-spacing: 1px;
+  box-shadow: 0 2px 0 #6b4f1f;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
+/* ---------- Badge ---------- */
 .col-badge {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 1.1rem;
-  color: #d0d0d0;
+  gap: 12px;
+  font-size: 2rem;
+  color: #c9b896;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-right: 30px;
 }
 
 .rank-badge-img {
-  width: 40px;
-  height: 40px;
+  width: 80px;
+  height: 80px;
   object-fit: contain;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+  flex-shrink: 0;
 }
 
 .rank-badge-emoji {
   font-size: 2rem;
   line-height: 1;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+  flex-shrink: 0;
 }
 
 .rank-badge-name {
-  font-weight: 600;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
+/* ---------- Points ---------- */
 .col-points {
   text-align: right;
-  font-size: 1.5rem;
+  font-size: 2rem;
   font-weight: 900;
-  color: #fbbf24;
+  color: #f5d97a;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
 }
 
-/* ---------- Mobile ---------- */
+/* ============================================================
+   MOBILE
+   ============================================================ */
 @media (max-width: 800px) {
-  .lb-title { font-size: 2.4rem; letter-spacing: 2px; }
-  .lb-subtitle { font-size: 1.35rem; }
+  .lb-title {
+    font-size: 2.2rem;
+    letter-spacing: 2px;
+  }
+  .lb-subtitle {
+    font-size: 1.05rem;
+  }
+
+  .lb-tabs {
+    gap: 10px;
+  }
+  .lb-tab {
+    padding: 12px 20px;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+  }
+
+  .lb-personal {
+    padding: 22px 18px;
+  }
+  .personal-header h2 {
+    font-size: 1.1rem;
+  }
 
   .personal-row {
     grid-template-columns: 1fr auto;
@@ -314,21 +469,56 @@
       'name score'
       'label label';
     gap: 12px;
-    padding: 20px 22px;
+    padding: 18px 20px;
     min-height: 90px;
   }
-  .personal-row-name  { grid-area: name; font-size: 1.5rem; letter-spacing: 2px; }
-  .personal-row-label { grid-area: label; font-size: 0.95rem; text-align: left; }
-  .personal-row-score { grid-area: score; font-size: 2.4rem; min-width: 80px; }
-  .personal-row-emoji { font-size: 2.4rem; }
+  .personal-row-name {
+    grid-area: name;
+    font-size: 1.3rem;
+    letter-spacing: 1.5px;
+  }
+  .personal-row-label {
+    grid-area: label;
+    font-size: 0.8rem;
+    text-align: left;
+  }
+  .personal-row-score {
+    grid-area: score;
+    font-size: 2rem;
+    min-width: 70px;
+  }
+  .personal-row-emoji {
+    font-size: 1.9rem;
+  }
 
   .ranking-head,
   .ranking-row {
-    grid-template-columns: 44px 1fr 100px;
-    padding: 14px;
+    grid-template-columns: 50px 1fr 90px;
+    padding: 12px 14px;
+    column-gap: 12px;
   }
-  .col-badge { display: none; }
-  .col-rank { font-size: 1.2rem; }
-  .col-player { font-size: 1.15rem; }
-  .col-points { font-size: 1.2rem; }
+  .col-badge {
+    display: none;
+  }
+  .col-rank {
+    font-size: 1.5rem;
+  }
+  .col-player {
+    font-size: 1.25rem;
+  }
+  .col-points {
+    font-size: 1.25rem;
+  }
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
