@@ -119,6 +119,8 @@ export default function Game() {
         throw new Error('Invalid puzzle payload');
       }
 
+      console.log('🍌 ANSWER:', data.solution);
+
       if (!startTimeRef.current) startTimeRef.current = Date.now();
 
       setPuzzle({ question: data.question, solution: Number(data.solution) });
