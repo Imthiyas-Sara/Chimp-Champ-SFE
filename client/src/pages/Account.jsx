@@ -1,5 +1,5 @@
 // client/src/pages/Account.jsx
-import { useRef, useState } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import Navbar from '../components/Navbar';
 import useAuth from '../context/useAuth';
 import { request } from '../api/client';
@@ -54,9 +54,20 @@ function formatJoinDate(iso) {
   return d.toLocaleString('en-US', { month: 'long', year: 'numeric' });
 }
 
+const AVATAR_SIZE = 150; // px — display size of the editor circle
+const OUTPUT_SIZE = 512; // px — exported image size
+
 export default function Account() {
   const { user, logout, refreshUser } = useAuth();
   const fileInputRef = useRef(null);
+  const editorImageRef = useRef(null);
+  const dragStateRef = useRef({
+    dragging: false,
+    startX: 0,
+    startY: 0,
+    startOffsetX: 0,
+    startOffsetY: 0,
+  });
 
   const [editingName, setEditingName] = useState(false);
   const [newUsername, setNewUsername] = useState(user?.username ?? '');
@@ -64,11 +75,24 @@ export default function Account() {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
 
+  // Avatar editor state
+  const [editorOpen, setEditorOpen] = useState(false);
+  const [editorSrc, setEditorSrc] = useState(null);
+  const [offsetX, setOffsetX] = useState(0);
+  const [offsetY, setOffsetY] = useState(0);
+  const [zoom, setZoom] = useState(1);
+
+  // Keep the editable field in sync after a profile refresh.
+  /* eslint-disable react-hooks/set-state-in-effect */
+  useEffect(() => {
+    if (user?.username) setNewUsername(user.username);
+  }, [user]);
+  /* eslint-enable react-hooks/set-state-in-effect */
+
   if (!user) return null;
 
   const currentBadge = computeBadge(user.totalPoints || 0);
 
-  // Progress toward next badge
   let progressPct = 100;
   let progressLabel = 'Max badge reached!';
   if (currentBadge.next != null) {
@@ -79,9 +103,27 @@ export default function Account() {
   }
 
   const joinedText = formatJoinDate(user.createdAt);
-  const badgeSince = currentBadge.name === 'Baby Monkey' ? 'Jungle Baby' : currentBadge.name;
+  const badgeSince =
+    currentBadge.name === 'Baby Monkey' ? 'Jungle Baby' : currentBadge.name;
 
-  // ---------- Handlers ----------
+  // ---------- Helper: compute cover scale + display size ----------
+  const getCoverDims = (img, scale) => {
+    const circleSize = AVATAR_SIZE;
+    if (!img || !img.naturalWidth || !img.naturalHeight) {
+      return { dispW: circleSize, dispH: circleSize, maxOffsetX: 0, maxOffsetY: 0 };
+    }
+    const coverScale = Math.max(
+      circleSize / img.naturalWidth,
+      circleSize / img.naturalHeight
+    );
+    const dispW = img.naturalWidth * coverScale * scale;
+    const dispH = img.naturalHeight * coverScale * scale;
+    const maxOffsetX = Math.max(0, (dispW - circleSize) / 2);
+    const maxOffsetY = Math.max(0, (dispH - circleSize) / 2);
+    return { dispW, dispH, maxOffsetX, maxOffsetY };
+  };
+
+  // ---------- Name editing ----------
   const handleEditName = () => {
     setNewUsername(user.username);
     setEditingName(true);
@@ -123,11 +165,12 @@ export default function Account() {
     setError('');
   };
 
+  // ---------- Avatar editing ----------
   const handleImageClick = () => {
     fileInputRef.current?.click();
   };
 
-  const handleImageChange = async (e) => {
+  const handleImageChange = (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
@@ -135,34 +178,148 @@ export default function Account() {
       setError('Please choose an image file');
       return;
     }
-    if (file.size > 1024 * 1024) {
-      setError('Image must be smaller than 1 MB');
+    if (file.size > 5 * 1024 * 1024) {
+      setError('Image must be smaller than 5 MB');
       return;
     }
 
-    // Convert to data URL
     const reader = new FileReader();
-    reader.onload = async (ev) => {
-      const dataUrl = ev.target.result;
-      setSaving(true);
+    reader.onload = (ev) => {
+      setEditorSrc(ev.target.result);
+      setOffsetX(0);
+      setOffsetY(0);
+      setZoom(1);
+      setEditorOpen(true);
       setError('');
-      try {
-        await request('/api/auth/profile', {
-          method: 'PATCH',
-          body: { profileImage: dataUrl },
-        });
-        if (refreshUser) await refreshUser();
-        setSuccess('Profile picture updated!');
-        setTimeout(() => setSuccess(''), 3000);
-      } catch (err) {
-        setError(err.message);
-      } finally {
-        setSaving(false);
-      }
     };
     reader.readAsDataURL(file);
+    e.target.value = '';
   };
 
+  // ---------- Drag handlers ----------
+  const onDragStart = (e) => {
+    const point = e.touches ? e.touches[0] : e;
+    dragStateRef.current = {
+      dragging: true,
+      startX: point.clientX,
+      startY: point.clientY,
+      startOffsetX: offsetX,
+      startOffsetY: offsetY,
+    };
+  };
+
+  const onDragMove = (e) => {
+    if (!dragStateRef.current.dragging || !editorImageRef.current) return;
+    const point = e.touches ? e.touches[0] : e;
+    const dx = point.clientX - dragStateRef.current.startX;
+    const dy = point.clientY - dragStateRef.current.startY;
+
+    const { maxOffsetX, maxOffsetY } = getCoverDims(
+      editorImageRef.current,
+      zoom
+    );
+
+    const rawX = dragStateRef.current.startOffsetX + dx;
+    const rawY = dragStateRef.current.startOffsetY + dy;
+
+    const clampedX = Math.max(-maxOffsetX, Math.min(maxOffsetX, rawX));
+    const clampedY = Math.max(-maxOffsetY, Math.min(maxOffsetY, rawY));
+
+    setOffsetX(clampedX);
+    setOffsetY(clampedY);
+  };
+
+  const onDragEnd = () => {
+    dragStateRef.current.dragging = false;
+  };
+
+  // ---------- Zoom change with re-clamp ----------
+  const handleZoomChange = (e) => {
+    const newZoom = parseFloat(e.target.value);
+    setZoom(newZoom);
+
+    const img = editorImageRef.current;
+    if (!img) return;
+
+    const { maxOffsetX, maxOffsetY } = getCoverDims(img, newZoom);
+
+    setOffsetX((prev) => Math.max(-maxOffsetX, Math.min(maxOffsetX, prev)));
+    setOffsetY((prev) => Math.max(-maxOffsetY, Math.min(maxOffsetY, prev)));
+  };
+
+  // ---------- Save avatar ----------
+  const handleSaveAvatar = async () => {
+    if (!editorSrc) return;
+    setSaving(true);
+    setError('');
+
+    try {
+      const canvas = document.createElement('canvas');
+      canvas.width = OUTPUT_SIZE;
+      canvas.height = OUTPUT_SIZE;
+      const ctx = canvas.getContext('2d');
+
+      // Solid background as fallback
+      ctx.fillStyle = '#1a1a1a';
+      ctx.fillRect(0, 0, OUTPUT_SIZE, OUTPUT_SIZE);
+
+      // Load the source image
+      const img = new Image();
+      img.src = editorSrc;
+      await new Promise((resolve, reject) => {
+        img.onload = resolve;
+        img.onerror = reject;
+      });
+
+      const circleSize = AVATAR_SIZE;
+      const scale = zoom;
+
+      // Same math as the editor
+      const coverScale = Math.max(
+        circleSize / img.naturalWidth,
+        circleSize / img.naturalHeight
+      );
+      const dispW = img.naturalWidth * coverScale * scale;
+      const dispH = img.naturalHeight * coverScale * scale;
+
+      const imgX = (circleSize - dispW) / 2 + offsetX;
+      const imgY = (circleSize - dispH) / 2 + offsetY;
+
+      const scaleOut = OUTPUT_SIZE / circleSize;
+
+      ctx.drawImage(
+        img,
+        imgX * scaleOut,
+        imgY * scaleOut,
+        dispW * scaleOut,
+        dispH * scaleOut
+      );
+
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.9);
+
+      await request('/api/auth/profile', {
+        method: 'PATCH',
+        body: { profileImage: dataUrl },
+      });
+      if (refreshUser) await refreshUser();
+      setEditorOpen(false);
+      setEditorSrc(null);
+      setSuccess('Profile picture updated!');
+      setTimeout(() => setSuccess(''), 3000);
+    } catch (err) {
+      setError(err.message || 'Could not save image');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleCancelAvatar = () => {
+    setEditorOpen(false);
+    setEditorSrc(null);
+    setError('');
+  };
+
+  // ---------- Logout ----------
   const handleLogout = async () => {
     await logout();
   };
@@ -174,11 +331,89 @@ export default function Account() {
 
       <main className="acc-main">
         <header className="acc-header">
-          <h1 className="acc-title">My Account 🐒</h1>
-          <p className="acc-subtitle">
-            Your jungle adventure, all in one place
-          </p>
+          <h1 className="acc-title">My Account</h1>
+          <p className="acc-subtitle">Your jungle adventure, all in one place</p>
         </header>
+
+        {/* Avatar editor modal */}
+        {editorOpen && (
+          <div className="acc-editor-overlay">
+            <div className="acc-editor">
+              <h3>Adjust your photo</h3>
+              <p className="acc-editor-hint">
+                Drag to reposition. Use the slider to zoom.
+              </p>
+
+              <div
+                className="acc-editor-circle"
+                onMouseDown={onDragStart}
+                onMouseMove={onDragMove}
+                onMouseUp={onDragEnd}
+                onMouseLeave={onDragEnd}
+                onTouchStart={onDragStart}
+                onTouchMove={onDragMove}
+                onTouchEnd={onDragEnd}
+                style={{ width: AVATAR_SIZE, height: AVATAR_SIZE }}
+              >
+                {editorSrc && (
+                  <img
+                    ref={editorImageRef}
+                    src={editorSrc}
+                    alt=""
+                    draggable={false}
+                    onLoad={() => {
+                      setOffsetX(0);
+                      setOffsetY(0);
+                    }}
+                    style={{
+                      transform: `translate(${offsetX}px, ${offsetY}px) scale(${zoom})`,
+                      transformOrigin: 'center center',
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      pointerEvents: 'none',
+                      userSelect: 'none',
+                    }}
+                  />
+                )}
+              </div>
+
+              <div className="acc-editor-zoom">
+                <label htmlFor="avatar-zoom">Zoom</label>
+                <input
+                  id="avatar-zoom"
+                  type="range"
+                  min="1"
+                  max="3"
+                  step="0.05"
+                  value={zoom}
+                  onChange={handleZoomChange}
+                />
+              </div>
+
+              {error && <p className="acc-error">{error}</p>}
+
+              <div className="acc-editor-actions">
+                <button
+                  type="button"
+                  className="acc-btn acc-btn-ghost"
+                  onClick={handleCancelAvatar}
+                  disabled={saving}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  className="acc-btn acc-btn-primary"
+                  onClick={handleSaveAvatar}
+                  disabled={saving}
+                >
+                  {saving ? 'Saving…' : 'Save photo'}
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Profile block */}
         <section className="acc-profile">
@@ -190,7 +425,11 @@ export default function Account() {
                 className="acc-avatar"
               />
             ) : (
-              <div className="acc-avatar acc-avatar-fallback">🐒</div>
+              <img
+                src="/account-icon.png"
+                alt=""
+                className="acc-avatar acc-avatar-usericon"
+              />
             )}
             <span className="acc-avatar-overlay">Change</span>
             <input
@@ -256,12 +495,12 @@ export default function Account() {
               </span>
             </div>
 
-            {error && <p className="acc-error">{error}</p>}
+            {error && !editorOpen && <p className="acc-error">{error}</p>}
             {success && <p className="acc-success">{success}</p>}
           </div>
         </section>
 
-        {/* Stats — two big cards */}
+        {/* Stats */}
         <section className="acc-stats">
           <div className="acc-stat-card acc-stat-points">
             <div className="acc-stat-icon">🏆</div>
@@ -275,9 +514,7 @@ export default function Account() {
             <div className="acc-stat-icon">🎯</div>
             <div className="acc-stat-info">
               <div className="acc-stat-label">Missions Completed</div>
-              <div className="acc-stat-value">
-                {user.missionsCompleted || 0}
-              </div>
+              <div className="acc-stat-value">{user.missionsCompleted || 0}</div>
             </div>
           </div>
         </section>
@@ -306,9 +543,7 @@ export default function Account() {
               <div className="acc-badge-name">{currentBadge.name}</div>
               <div className="acc-badge-progress-label">
                 {currentBadge.next != null
-                  ? `Next: ${
-                      BADGES[BADGES.indexOf(currentBadge) + 1].name
-                    }`
+                  ? `Next: ${BADGES[BADGES.indexOf(currentBadge) + 1].name}`
                   : 'Highest badge reached!'}
               </div>
             </div>
@@ -324,11 +559,7 @@ export default function Account() {
         </section>
 
         {/* Logout */}
-        <button
-          className="acc-logout"
-          onClick={handleLogout}
-          type="button"
-        >
+        <button className="acc-logout" onClick={handleLogout} type="button">
           Log out
         </button>
       </main>

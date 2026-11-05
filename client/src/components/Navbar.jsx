@@ -35,12 +35,16 @@ export default function Navbar({ user }) {
 
       <div className="navbar-actions">
         <MusicButton />
-        <Link
-          to="/account"
-          className="nav-icon-btn"
-          aria-label={user?.username ? `Account for ${user.username}` : 'Account'}
-        >
-          <img src="/account-icon.png" alt="" className="nav-icon" />
+        <Link to="/account" className="nav-icon-btn" aria-label="Account">
+          {user?.profileImage ? (
+            <img
+              src={user.profileImage}
+              alt={user.username}
+              className="nav-icon nav-icon-avatar"
+            />
+          ) : (
+            <img src="/account-icon.png" alt="" className="nav-icon" />
+          )}
         </Link>
       </div>
     </nav>
