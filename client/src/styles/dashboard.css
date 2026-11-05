@@ -133,7 +133,7 @@
 .levels-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 5px;
+  gap: 2px;
   align-items: stretch;
 }
 
@@ -147,7 +147,7 @@
 .level-card {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
   padding: 0;
   background: transparent;
   border: none;
@@ -155,25 +155,19 @@
   height: 100%;
 }
 
-/* Push the play button to the bottom of the card */
-.level-card > .level-play-btn {
-  margin-top: auto;
-}
-
-/* ---------- Image — no box, uniform height across all levels ---------- */
+/* ---------- Image — no box, image-driven height, tight to button ---------- */
 .level-image-wrap {
   width: 100%;
-  height: calc(100vh - 320px);
-  min-height: 400px;
+  height: auto;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
   transition: transform 0.25s ease;
 }
 
 .level-image {
   max-width: 100%;
-  max-height: 100%;
+  max-height: calc(100vh - 320px);
   width: auto;
   height: auto;
   object-fit: contain;
@@ -209,7 +203,7 @@
 
 /* ---------- Play button — narrower and centered ---------- */
 .level-play-btn {
-  width: 65%;
+  width: 30%;
   margin: 0 auto;
   padding: 12px;
   font-size: 1.15rem;
@@ -252,6 +246,6 @@
   .nav-icon { width: 24px; height: 24px; }
   .dashboard-title { font-size: 2.2rem; letter-spacing: 2px; }
   .levels-grid { gap: 24px; }
-  .level-image-wrap { height: 240px; }
+  .level-image { max-height: 240px; }
   .level-play-btn { width: 80%; font-size: 1.15rem; padding: 14px; }
 }
