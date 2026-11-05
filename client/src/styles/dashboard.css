@@ -10,12 +10,12 @@
     radial-gradient(circle at 80% 80%, rgba(80, 40, 10, 0.5), transparent 60%),
     linear-gradient(rgba(10, 25, 15, 0.7), rgba(5, 15, 8, 0.9)),
     url('/login-bg.jpg') center / cover no-repeat fixed;
-  padding-top: 96px;
+  padding-top: 104px;    /* ≥ navbar height (99px) + breathing room */
   color: #f0e6d2;
 }
 
 /* ============================================================
-   NAVBAR — dark wood bar
+   NAVBAR — dark wood bar (always visible, fixed at top)
    ============================================================ */
 .navbar {
   position: fixed;
@@ -34,7 +34,8 @@
   box-shadow:
     0 4px 24px rgba(0, 0, 0, 0.55),
     inset 0 -1px 0 rgba(251, 191, 36, 0.15);
-  z-index: 100;
+  z-index: 1000;         /* above everything else */
+  isolation: isolate;
 }
 
 /* ============================================================
@@ -130,7 +131,6 @@
   cursor: wait;
 }
 
-/* Base icon — silhouette */
 .nav-icon {
   width: 30px;
   height: 30px;
@@ -139,7 +139,6 @@
   filter: brightness(0) invert(1);
 }
 
-/* Photo avatar — fills button, no filter */
 .nav-icon-btn .nav-icon.nav-icon-avatar {
   width: 100%;
   height: 100%;
@@ -159,9 +158,9 @@
 
 .dashboard-title {
   text-align: center;
-  font-size: 3rem;
+  font-size: clamp(2rem, 4vw, 3rem);
   font-weight: 900;
-  letter-spacing: 4px;
+  letter-spacing: clamp(2px, 0.4vw, 4px);
   text-transform: uppercase;
   color: #f5d97a;
   font-family: Georgia, 'Times New Roman', serif;
@@ -173,19 +172,13 @@
 }
 
 /* ============================================================
-   GRID OF THREE CARDS
+   GRID — 3 columns → 2 → 1 (responsive)
    ============================================================ */
 .levels-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2px;
-  align-items: stretch;   /* cards all stretch to same height */
-}
-
-@media (max-width: 1000px) {
-  .levels-grid {
-    grid-template-columns: 1fr;
-  }
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 32px);
+  align-items: stretch;
 }
 
 /* ============================================================
@@ -202,6 +195,11 @@
   height: 100%;
 }
 
+/* Pin play button to bottom of card for aligned buttons */
+.level-card .level-play-btn {
+  margin-top: auto;
+}
+
 /* ============================================================
    IMAGE — no box, floating
    ============================================================ */
@@ -216,7 +214,7 @@
 
 .level-image {
   max-width: 100%;
-  max-height: calc(100vh - 320px);
+  max-height: clamp(240px, 55vh, 720px);
   width: auto;
   height: auto;
   object-fit: contain;
@@ -226,7 +224,7 @@
 }
 
 /* ============================================================
-   HOVER PER LEVEL — jungle-tinted glows
+   HOVER PER LEVEL
    ============================================================ */
 .level-easy:hover .level-image-wrap {
   transform: translateY(-10px);
@@ -250,13 +248,15 @@
 }
 
 /* ============================================================
-   PLAY BUTTON — chunky 3D, bottom-pinned so all align
+   PLAY BUTTON — chunky 3D
    ============================================================ */
 .level-play-btn {
-  width: 30%;
+  width: 40%;
+  min-width: 110px;
+  max-width: 200px;
   margin: 0 auto;
-  padding: 12px;
-  font-size: 1.15rem;
+  padding: clamp(10px, 1.2vw, 14px) clamp(16px, 2vw, 24px);
+  font-size: clamp(0.95rem, 1.2vw, 1.15rem);
   font-weight: 900;
   letter-spacing: 2.5px;
   text-transform: uppercase;
@@ -268,14 +268,6 @@
   transition: background 0.15s ease, transform 0.1s ease,
     box-shadow 0.1s ease;
   font-family: inherit;
-}
-
-/* Pin the button to the bottom of the card.
-   Combined with .level-card height:100% and .levels-grid align-items:stretch,
-   this makes all three buttons align on the same horizontal row,
-   regardless of the images' individual heights. */
-.level-card .level-play-btn {
-  margin-top: auto;
 }
 
 .level-play-btn:hover {
@@ -293,7 +285,7 @@
   outline-offset: 3px;
 }
 
-/* ---------- Bright per-level button colors (preserved) ---------- */
+/* ---------- Bright per-level colors ---------- */
 .level-easy .level-play-btn {
   background: #86efac;
   color: #0a2a15;
@@ -337,47 +329,246 @@
 }
 
 /* ============================================================
-   MOBILE
+   TABLET (≤ 1100px) — 2 columns, navbar matches padding
    ============================================================ */
-@media (max-width: 700px) {
-  .navbar {
-    padding: 0 16px;
-    height: 76px;
-  }
+@media (max-width: 1100px) {
   .dashboard-bg {
-    padding-top: 84px;
+    padding-top: 104px;   /* navbar still 99px */
   }
+
+  .dashboard-main {
+    padding: 48px 28px;
+  }
+
+  .levels-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .level-image {
+    max-height: 360px;
+  }
+
+  .level-play-btn {
+    width: 55%;
+  }
+}
+
+/* ============================================================
+   SMALL TABLET / LARGE PHONE (≤ 800px) — 1 column, bigger cards
+   ============================================================ */
+@media (max-width: 800px) {
+  .navbar {
+    padding: 0 20px;
+    height: 84px;
+  }
+
+  .dashboard-bg {
+    padding-top: 94px;    /* 84px navbar + 10px clearance */
+  }
+
   .navbar-logo-img {
-    height: 44px;
+    height: 48px;
   }
+
   .navbar-links {
-    gap: 18px;
+    gap: 24px;
   }
+
   .nav-link {
-    font-size: 1rem;
+    font-size: 1.15rem;
   }
+
   .nav-icon-btn {
-    width: 44px;
-    height: 44px;
+    width: 46px;
+    height: 46px;
   }
+
   .nav-icon {
-    width: 24px;
-    height: 24px;
+    width: 26px;
+    height: 26px;
   }
+
+  .dashboard-main {
+    padding: 40px 24px;
+  }
+
+  .levels-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .level-image {
+    max-height: 420px;
+  }
+
+  .level-play-btn {
+    width: 60%;
+    max-width: 260px;
+    font-size: 1.1rem;
+    padding: 14px 24px;
+    letter-spacing: 3px;
+  }
+}
+
+/* ============================================================
+   MOBILE (≤ 600px) — cards nearly full-width, big images
+   ============================================================ */
+@media (max-width: 600px) {
+  .navbar {
+    padding: 0 14px;
+    height: 72px;
+  }
+
+  .dashboard-bg {
+    padding-top: 82px;    /* 72px navbar + 10px clearance */
+  }
+
+  .navbar-logo-img {
+    height: 40px;
+  }
+
+  .navbar-links {
+    gap: 14px;
+  }
+
+  .nav-link {
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+  }
+
+  .nav-icon-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .nav-icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .dashboard-main {
+    padding: 28px 16px 48px;
+  }
+
   .dashboard-title {
-    font-size: 2.2rem;
-    letter-spacing: 2px;
+    margin-bottom: 24px;
   }
+
+  .levels-grid {
+    gap: 28px;
+    max-width: none;
+  }
+
+  .level-image {
+    max-height: 380px;
+  }
+
+  .level-play-btn {
+    width: 65%;
+    max-width: none;
+    font-size: 1.05rem;
+    padding: 14px 20px;
+    letter-spacing: 2.5px;
+  }
+}
+
+/* ============================================================
+   VERY SMALL PHONE (≤ 400px)
+   ============================================================ */
+@media (max-width: 400px) {
+  .navbar {
+    padding: 0 10px;
+    height: 66px;
+  }
+
+  .dashboard-bg {
+    padding-top: 76px;    /* 66px navbar + 10px clearance */
+  }
+
+  .navbar-logo-img {
+    height: 36px;
+  }
+
+  .navbar-links {
+    gap: 10px;
+  }
+
+  .nav-link {
+    font-size: 0.85rem;
+  }
+
+  .nav-icon-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .nav-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .dashboard-main {
+    padding: 24px 12px 40px;
+  }
+
   .levels-grid {
     gap: 24px;
   }
+
   .level-image {
-    max-height: 240px;
+    max-height: 340px;
   }
+
   .level-play-btn {
-    width: 80%;
-    font-size: 1.15rem;
-    padding: 14px;
+    width: 75%;
+    font-size: 1rem;
+    padding: 12px 18px;
+    letter-spacing: 2px;
+  }
+}
+
+/* ============================================================
+   SHORT LANDSCAPE (≤ 500px tall) — hide nav links to free space
+   ============================================================ */
+@media (max-height: 500px) and (orientation: landscape) {
+  .dashboard-bg {
+    padding-top: 72px;
+  }
+
+  .navbar {
+    height: 64px;
+  }
+
+  .navbar-links {
+    display: none;    /* frees horizontal + vertical space */
+  }
+
+  .dashboard-main {
+    padding: 20px 16px;
+  }
+
+  .dashboard-title {
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+  }
+
+  .levels-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: none;
+    gap: 16px;
+  }
+
+  .level-image {
+    max-height: 200px;
+  }
+
+  .level-play-btn {
+    width: 70%;
+    font-size: 0.9rem;
+    padding: 10px;
   }
 }
 
