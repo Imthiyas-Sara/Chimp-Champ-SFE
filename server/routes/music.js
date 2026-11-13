@@ -4,9 +4,6 @@ const router = express.Router();
 
 const JAMENDO_BASE = 'https://api.jamendo.com/v3.0';
 
-// GET /api/music/track?tag=relaxing
-// Fetches one Jamendo track and returns a minimal shape.
-// The Client ID never leaves the server.
 router.get('/track', async (req, res) => {
   try {
     const clientId = process.env.JAMENDO_CLIENT_ID;

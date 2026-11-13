@@ -14,7 +14,7 @@ export function AuthProvider({ children }) {
 
   const fetchMe = useCallback(async () => {
     try {
-      const data = await request('/api/auth/me');
+      const data = await request('/api/auth/me'); //network event
       setUser(data.user);
       return data.user;
     } catch (err) {
