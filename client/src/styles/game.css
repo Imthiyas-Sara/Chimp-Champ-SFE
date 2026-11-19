@@ -1,8 +1,5 @@
 /* client/src/styles/game.css */
 
-/* ============================================================
-   BASE — jungle backdrop
-   ============================================================ */
 .game-bg {
   min-height: 100vh;
   background:
@@ -15,11 +12,6 @@
   transition: background 0.4s ease;
 }
 
-/* ============================================================
-   LEVEL THEMES — jungle tints per difficulty
-   ============================================================ */
-
-/* ---------- EASY — sage green jungle ---------- */
 .game-theme-easy {
   background:
     radial-gradient(circle at 20% 20%, rgba(60, 110, 60, 0.5), transparent 60%),
@@ -80,7 +72,6 @@
   transform: translateY(2px);
 }
 
-/* ---------- MEDIUM — warm amber wood ---------- */
 .game-theme-medium {
   background:
     radial-gradient(circle at 20% 20%, rgba(120, 80, 20, 0.5), transparent 60%),
@@ -141,7 +132,6 @@
   transform: translateY(2px);
 }
 
-/* ---------- HARD — volcanic rust ---------- */
 .game-theme-hard {
   background:
     radial-gradient(circle at 20% 20%, rgba(130, 40, 30, 0.55), transparent 60%),
@@ -217,9 +207,6 @@
   to   { opacity: 0.7; transform: scale(1.15); }
 }
 
-/* ============================================================
-   HUD — parchment wood plaque
-   ============================================================ */
 .game-hud {
   max-width: 1100px;
   margin: 0 auto 28px;
@@ -294,7 +281,6 @@
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
 }
 
-/* ---------- LIVES — bigger label + hearts ---------- */
 .hud-item-lives .hud-label {
   font-size: 1.55rem;
   color: #f5d97a;
@@ -310,9 +296,6 @@
   filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.7));
 }
 
-/* ============================================================
-   TITLE
-   ============================================================ */
 .game-title {
   text-align: center;
   font-size: 2.8rem;
@@ -324,9 +307,6 @@
   transition: color 0.3s ease, text-shadow 0.3s ease;
 }
 
-/* ============================================================
-   BOARD — parchment card
-   ============================================================ */
 .game-board {
   max-width: 760px;
   margin: 0 auto;
@@ -354,7 +334,6 @@
   pointer-events: none;
 }
 
-/* ---------- Puzzle area ---------- */
 .puzzle-card {
   display: flex;
   justify-content: center;
@@ -396,9 +375,6 @@
     0 12px 35px rgba(0, 0, 0, 0.4);
 }
 
-/* ============================================================
-   ANSWER FORM
-   ============================================================ */
 .answer-form {
   display: flex;
   flex-direction: column;
@@ -451,9 +427,6 @@
   appearance: textfield;
 }
 
-/* ============================================================
-   CHUNKY WOOD BUTTON — base (no background — theme supplies it)
-   ============================================================ */
 .game-btn {
   padding: 16px 36px;
   font-size: 1.15rem;
@@ -502,9 +475,6 @@
   z-index: 1;
 }
 
-/* ============================================================
-   GAME OVER — parchment card
-   ============================================================ */
 .game-over-card {
   max-width: 520px;
   margin: 120px auto;

@@ -1,8 +1,8 @@
 /* client/src/styles/auth.css */
 
-/* ============================================================
-   PAGE BACKGROUND — jungle atmosphere
-   ============================================================ */
+/* ===================================
+   PAGE BACKGROUND
+   ==================================== */
 .auth-bg {
   min-height: 100vh;
   display: flex;
@@ -16,9 +16,6 @@
     url('/login-bg.jpg') center / cover no-repeat;
 }
 
-/* ============================================================
-   MUSIC BUTTON — top-right
-   ============================================================ */
 .auth-music-control {
   position: fixed;
   top: 24px;
@@ -26,9 +23,6 @@
   z-index: 20;
 }
 
-/* ============================================================
-   TWO-COLUMN LAYOUT
-   ============================================================ */
 .auth-layout {
   width: 100%;
   max-width: 1900px;
@@ -42,8 +36,6 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 }
 
-/* Each column holds two stacked panes (image + form).
-   Only one pane in each column is visible at a time. */
 .auth-slot {
   position: relative;
   min-height: calc(100vh - 48px);
@@ -63,7 +55,6 @@
     transform 0.5s ease;
 }
 
-/* ---------- Default (login) state ---------- */
 .auth-pane-image-king {
   opacity: 1;
   transform: translateX(0);
@@ -86,7 +77,6 @@
   pointer-events: none;
 }
 
-/* ---------- Register state ---------- */
 .auth-layout-register .auth-pane-image-king {
   opacity: 0;
   transform: translateX(-30px);
@@ -109,9 +99,6 @@
   pointer-events: auto;
 }
 
-/* ============================================================
-   IMAGE
-   ============================================================ */
 .auth-image {
   width: min(100%, 900px);
   max-width: none;
@@ -129,9 +116,6 @@
   transform: none;
 }
 
-/* ============================================================
-   FORM — parchment card
-   ============================================================ */
 .auth-form {
   width: 100%;
   max-width: 560px;
@@ -149,7 +133,6 @@
   position: relative;
 }
 
-/* Dashed inner border — the parchment frame effect */
 .auth-form::before {
   content: '';
   position: absolute;
@@ -159,9 +142,6 @@
   pointer-events: none;
 }
 
-/* ============================================================
-   FORM — title, subtitle
-   ============================================================ */
 .auth-form h1 {
   font-size: 2.8rem;
   font-weight: 900;
@@ -190,9 +170,6 @@
   z-index: 1;
 }
 
-/* ============================================================
-   FORM — fields
-   ============================================================ */
 .auth-field {
   display: flex;
   flex-direction: column;
@@ -430,6 +407,7 @@
   }
 }
 
+/* AI usage to identify active sessions*/
 /* ============================================================
    SESSION INDICATOR (dev only)
    ============================================================ */
@@ -532,9 +510,6 @@
   to { opacity: 0.4; }
 }
 
-/* ============================================================
-   REDUCED MOTION
-   ============================================================ */
 @media (prefers-reduced-motion: reduce) {
   .auth-pane {
     transition: opacity 0.01ms !important;

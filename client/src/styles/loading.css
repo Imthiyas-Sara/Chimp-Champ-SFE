@@ -1,8 +1,5 @@
 /* client/src/styles/loading.css */
 
-/* ============================================================
-   FULLSCREEN BACKGROUND
-   ============================================================ */
 .loading-wrapper {
   position: relative;
   width: 100vw;
@@ -15,9 +12,6 @@
   overflow: hidden;
 }
 
-/* ============================================================
-   DARK OVERLAY — jungle-toned veil
-   ============================================================ */
 .loading-overlay {
   position: absolute;
   inset: 0;
@@ -28,9 +22,6 @@
   z-index: 1;
 }
 
-/* ============================================================
-   MUSIC BUTTON — top-right
-   ============================================================ */
 .loading-music-control {
   position: absolute;
   top: 24px;
@@ -38,9 +29,6 @@
   z-index: 10;
 }
 
-/* ============================================================
-   CENTER — logo1.png, fluid size
-   ============================================================ */
 .loading-center {
   position: absolute;
   inset: 0;
@@ -53,7 +41,6 @@
 }
 
 .loading-logo {
-  /* Fluid sizing: 200px min, 45% of viewport preferred, 720px max */
   width: clamp(200px, 45vw, 720px);
   height: auto;
   max-height: 70vh;
@@ -67,9 +54,6 @@
   50%      { transform: translateY(-10px); }
 }
 
-/* ============================================================
-   BOTTOM CENTER — dots + text
-   ============================================================ */
 .loading-bottom {
   position: absolute;
   left: 0;
@@ -137,9 +121,6 @@
   max-width: 90vw;
 }
 
-/* ============================================================
-   KING.PNG — bottom-right, fluid size
-   ============================================================ */
 .loading-king {
   position: absolute;
   right: 16px;
@@ -154,9 +135,6 @@
   pointer-events: none;
 }
 
-/* ============================================================
-   TABLET (≤1000px) — king shrinks, logo stays generous
-   ============================================================ */
 @media (max-width: 1000px) {
   .loading-logo {
     width: clamp(280px, 70vw, 700px);
@@ -182,9 +160,6 @@
   }
 }
 
-/* ============================================================
-   MOBILE (≤700px)
-   ============================================================ */
 @media (max-width: 700px) {
   .loading-logo {
     width: clamp(220px, 85vw, 520px);
@@ -219,9 +194,6 @@
   }
 }
 
-/* ============================================================
-   SHORT LANDSCAPE (≤500px tall) — hide king to free vertical space
-   ============================================================ */
 @media (max-height: 500px) {
   .loading-king {
     display: none;
@@ -237,9 +209,6 @@
   }
 }
 
-/* ============================================================
-   REDUCED MOTION
-   ============================================================ */
 @media (prefers-reduced-motion: reduce) {
   .loading-logo {
     animation: none;
