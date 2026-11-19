@@ -492,6 +492,41 @@
   animation: session-pulse 1s infinite alternate;
 }
 
+.password-rules {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+  text-align: left;
+  position: relative;
+  z-index: 1;
+}
+
+.password-rules li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: color 0.15s ease;
+  font-family: inherit;
+}
+
+.password-rules .rule-ok {
+  color: #86efac;
+}
+
+.password-rules .rule-missing {
+  color: #a8916a;
+}
+
+@media (max-width: 800px) {
+  .password-rules {
+    font-size: 0.8rem;
+  }
+}
+
 @keyframes session-pulse {
   from { opacity: 1; }
   to { opacity: 0.4; }

@@ -1,12 +1,17 @@
 // client/src/pages/AuthPage.jsx
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import useAuth from '../context/useAuth';
 import MusicButton from '../components/MusicButton';
+import {
+  isStrongPassword,
+  PASSWORD_MESSAGE,
+  PASSWORD_RULES,
+} from '../utils/password';
 import '../styles/auth.css';
 
 export default function AuthPage({ mode }) {
-  const { login, register, refreshUser, user, loading } = useAuth();
+  const { login, register } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const justRegistered = Boolean(location.state?.registered);
@@ -22,13 +27,15 @@ export default function AuthPage({ mode }) {
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
-  // If the user already has an active session, don't show login/register.
-  // Redirect them straight to the dashboard.
-  useEffect(() => {
-    if (!loading && user) {
-      navigate('/dashboard', { replace: true });
-    }
-  }, [loading, user, navigate]);
+  const goToLogin = () => {
+    setError('');
+    navigate('/login');
+  };
+
+  const goToRegister = () => {
+    setError('');
+    navigate('/register');
+  };
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -36,8 +43,6 @@ export default function AuthPage({ mode }) {
     setSubmitting(true);
     try {
       await login(loginEmail, loginPassword);
-      // Confirm the session is actually live before navigating
-      if (refreshUser) await refreshUser();
       navigate('/dashboard');
     } catch (err) {
       setError(err.message);
@@ -49,15 +54,15 @@ export default function AuthPage({ mode }) {
   const handleRegister = async (e) => {
     e.preventDefault();
     setError('');
-    if (regPassword.length < 8) {
-      setError('Password must be at least 8 characters');
+
+    if (!isStrongPassword(regPassword)) {
+      setError(PASSWORD_MESSAGE);
       return;
     }
+
     setSubmitting(true);
     try {
       await register(regUsername, regEmail, regPassword);
-      // No session is created on register (you must log in), so we just
-      // forward to /login with a success message. No refreshUser here.
       navigate('/login', { state: { registered: true } });
     } catch (err) {
       setError(err.message);
@@ -72,7 +77,11 @@ export default function AuthPage({ mode }) {
         <MusicButton />
       </div>
 
-      <div className={`auth-layout ${isRegister ? 'auth-layout-register' : 'auth-layout-login'}`}>
+      <div
+        className={`auth-layout ${
+          isRegister ? 'auth-layout-register' : 'auth-layout-login'
+        }`}
+      >
         {/* LEFT SLOT — flyKing.png on login, register form on register */}
         <div className="auth-slot auth-slot-left">
           <div className="auth-pane auth-pane-image auth-pane-image-king">
@@ -130,9 +139,27 @@ export default function AuthPage({ mode }) {
                   minLength={8}
                   required
                 />
+                {regPassword.length > 0 && (
+                  <ul className="password-rules">
+                    {PASSWORD_RULES.map((rule) => (
+                      <li
+                        key={rule.label}
+                        className={
+                          rule.test(regPassword) ? 'rule-ok' : 'rule-missing'
+                        }
+                      >
+                        {rule.test(regPassword) ? '✓' : '○'} {rule.label}
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
 
-              <button className="auth-submit" type="submit" disabled={submitting}>
+              <button
+                className="auth-submit"
+                type="submit"
+                disabled={submitting}
+              >
                 {submitting ? 'Creating account…' : 'Register'}
               </button>
 
@@ -141,7 +168,7 @@ export default function AuthPage({ mode }) {
                 <button
                   type="button"
                   className="auth-switch-btn"
-                  onClick={() => navigate('/login')}
+                  onClick={goToLogin}
                 >
                   Log in
                 </button>
@@ -188,7 +215,11 @@ export default function AuthPage({ mode }) {
                 />
               </div>
 
-              <button className="auth-submit" type="submit" disabled={submitting}>
+              <button
+                className="auth-submit"
+                type="submit"
+                disabled={submitting}
+              >
                 {submitting ? 'Logging in…' : 'Log in'}
               </button>
 
@@ -197,7 +228,7 @@ export default function AuthPage({ mode }) {
                 <button
                   type="button"
                   className="auth-switch-btn"
-                  onClick={() => navigate('/register')}
+                  onClick={goToRegister}
                 >
                   Create one
                 </button>
@@ -217,31 +248,6 @@ export default function AuthPage({ mode }) {
           </div>
         </div>
       </div>
-
-      {/* Session indicator — dev only, hidden in production */}
-      {import.meta.env.DEV && (
-        <SessionIndicator user={user} loading={loading} />
-      )}
-    </div>
-  );
-}
-
-// Small helper — shows whether a session is currently active.
-// Only visible in dev mode; helps during development and demos.
-function SessionIndicator({ user, loading }) {
-  if (loading) {
-    return (
-      <div className="session-indicator session-loading">
-        <span className="session-dot" />
-        Checking session…
-      </div>
-    );
-  }
-
-  return (
-    <div className={`session-indicator ${user ? 'session-active' : 'session-none'}`}>
-      <span className="session-dot" />
-      {user ? `Session active · ${user.username}` : 'No session'}
     </div>
   );
 }

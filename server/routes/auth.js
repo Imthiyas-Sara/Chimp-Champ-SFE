@@ -3,6 +3,7 @@ const express = require('express');
 const bcrypt = require('bcryptjs');
 const User = require('../models/User');
 const requireAuth = require('../middleware/auth');
+const { isStrongPassword, PASSWORD_MESSAGE } = require('../utils/password');
 
 const router = express.Router();
 
@@ -36,7 +37,6 @@ router.patch('/profile', requireAuth, async (req, res) => {
           .status(400)
           .json({ message: 'Username must be 3–20 characters' });
       }
-      // Check for conflict
       if (trimmed !== user.username) {
         const conflict = await User.findOne({ username: trimmed });
         if (conflict) {
@@ -47,11 +47,9 @@ router.patch('/profile', requireAuth, async (req, res) => {
     }
 
     if (profileImage !== undefined) {
-      // Basic validation: only allow data:image/* URLs
       if (profileImage && !profileImage.startsWith('data:image/')) {
         return res.status(400).json({ message: 'Invalid image data' });
       }
-      // Cap at ~1 MB base64 — beyond that, reject (prevents DB bloat)
       if (profileImage && profileImage.length > 1_400_000) {
         return res
           .status(413)
@@ -82,8 +80,6 @@ function saveSession(req) {
 }
 
 // ---------- POST /api/auth/register ----------
-// Creates the account. Does NOT establish a session.
-// The user must log in explicitly afterwards.
 router.post('/register', async (req, res) => {
   try {
     const { username, email, password } = req.body;
@@ -93,10 +89,9 @@ router.post('/register', async (req, res) => {
         .status(400)
         .json({ message: 'Username, email, and password are required' });
     }
-    if (password.length < 8) {
-      return res
-        .status(400)
-        .json({ message: 'Password must be at least 8 characters' });
+
+    if (!isStrongPassword(password)) {
+      return res.status(400).json({ message: PASSWORD_MESSAGE });
     }
 
     const existing = await User.findOne({
@@ -108,10 +103,9 @@ router.post('/register', async (req, res) => {
         .json({ message: 'Username or email already in use' });
     }
 
-    // NOTE: no manual hashing here. User model's pre('save') hook does it.
+    // NOTE: no manual hashing — User model's pre('save') hook does it.
     const user = await User.create({ username, email, password });
 
-    // Deliberately NO session creation — the user must log in.
     return res.status(201).json({ user: sanitizeUser(user) });
   } catch (err) {
     console.error('register error:', err);

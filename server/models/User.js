@@ -1,6 +1,7 @@
 // server/models/User.js
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
+const { isStrongPassword, PASSWORD_MESSAGE } = require('../utils/password');
 
 const userSchema = new mongoose.Schema(
   {
@@ -57,13 +58,20 @@ const userSchema = new mongoose.Schema(
       default: 0,
       min: 0,
     },
-
   },
   { timestamps: true }
 );
 
+// Validate the raw password BEFORE hashing.
+// pre('validate') runs first, then pre('save') hashes.
+userSchema.pre('validate', function (next) {
+  if (this.isModified('password') && !isStrongPassword(this.password)) {
+    this.invalidate('password', PASSWORD_MESSAGE);
+  }
+  next();
+});
+
 // Async-style hook: Mongoose awaits the returned promise.
-// Do NOT add `next` — that's the callback style, and mixing them is the bug.
 userSchema.pre('save', async function () {
   if (!this.isModified('password')) return;
   const salt = await bcrypt.genSalt(10);
