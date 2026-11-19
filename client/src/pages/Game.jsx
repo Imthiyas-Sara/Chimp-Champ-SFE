@@ -5,6 +5,7 @@ import useAuth from '../context/useAuth';
 import { request } from '../api/client';
 import ResultsScreen from '../components/ResultsScreen';
 import '../styles/game.css';
+import { fetchBananaPuzzle } from '../services/bananaApi';
 
 const LEVELS = {
   easy: { missions: 5, lives: 5, time: null, pointsPerCorrect: 50 },
@@ -14,7 +15,6 @@ const LEVELS = {
 
 const PASS_THRESHOLD = 3;
 
-const BANANA_URL = 'https://marcconrad.com/uob/banana/api.php';
 
 export default function Game() {
   const { level } = useParams();
@@ -107,23 +107,12 @@ export default function Game() {
       setFeedback('');
       setAnswer('');
 
-      const res = await fetch(BANANA_URL, { cache: 'no-store' });
-      if (!res.ok) throw new Error(`Banana API ${res.status}`);
-
-      const data = await res.json();
-      if (
-        !data ||
-        typeof data.question !== 'string' ||
-        !Number.isInteger(data.solution)
-      ) {
-        throw new Error('Invalid puzzle payload');
-      }
-
-      console.log('🍌 ANSWER:', data.solution);
-
+      const puzzle = await fetchBananaPuzzle();
+      console.log('🍌 ANSWER:', puzzle.solution);
+      
       if (!startTimeRef.current) startTimeRef.current = Date.now();
 
-      setPuzzle({ question: data.question, solution: Number(data.solution) });
+      setPuzzle(puzzle);
       setTimeLeft(config.time ?? null);
       setPhase('playing');
     } catch (err) {
@@ -136,6 +125,7 @@ export default function Game() {
       setLoadingPuzzle(false);
     }
   }, [clearRetry, config.time]);
+  
 
   const advanceMission = useCallback(() => {
     if (mission >= config.missions) {

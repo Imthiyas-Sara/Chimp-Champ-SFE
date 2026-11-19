@@ -88,7 +88,6 @@ export default function App() {
     setPhase(PHASE.APP);
   }, []);
 
-  
   return (
     <MusicProvider>
       {phase === PHASE.INTRO && <IntroVideo onFinish={goToLoading} />}
@@ -102,5 +101,4 @@ export default function App() {
       )}
     </MusicProvider>
   );
-
 }
