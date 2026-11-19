@@ -3,10 +3,10 @@
 function isStrongPassword(password) {
   if (typeof password !== 'string') return false;
   if (password.length < 8) return false;
-  if (!/[A-Z]/.test(password)) return false;      // at least one uppercase
-  if (!/[a-z]/.test(password)) return false;      // at least one lowercase
-  if (!/[0-9]/.test(password)) return false;      // at least one digit
-  if (!/[^A-Za-z0-9]/.test(password)) return false; // at least one symbol
+  if (!/[A-Z]/.test(password)) return false;      
+  if (!/[a-z]/.test(password)) return false;      
+  if (!/[0-9]/.test(password)) return false;      
+  if (!/[^A-Za-z0-9]/.test(password)) return false; 
   return true;
 }
 

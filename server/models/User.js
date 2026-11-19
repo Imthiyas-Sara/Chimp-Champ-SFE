@@ -62,8 +62,6 @@ const userSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-// Validate the raw password BEFORE hashing.
-// pre('validate') runs first, then pre('save') hashes.
 userSchema.pre('validate', function (next) {
   if (this.isModified('password') && !isStrongPassword(this.password)) {
     this.invalidate('password', PASSWORD_MESSAGE);
@@ -71,7 +69,6 @@ userSchema.pre('validate', function (next) {
   next();
 });
 
-// Async-style hook: Mongoose awaits the returned promise.
 userSchema.pre('save', async function () {
   if (!this.isModified('password')) return;
   const salt = await bcrypt.genSalt(10);
