@@ -1,19 +1,38 @@
-import { useRef, useState } from 'react';
+// client/src/components/IntroVideo.jsx
+import { useRef, useState, useEffect } from 'react';
 import '../styles/intro.css';
 
 export default function IntroVideo({ onFinish }) {
   const videoRef = useRef(null);
   const [hasError, setHasError] = useState(false);
-  const [isMuted, setIsMuted] = useState(true); // autoplay starts muted
 
   const finish = () => onFinish();
 
-  const toggleMute = () => {
-    if (!videoRef.current) return;
-    const next = !videoRef.current.muted;
-    videoRef.current.muted = next;
-    setIsMuted(next);
-  };
+  
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    
+    video.muted = true;
+    video.play().catch(() => {});
+
+    
+    const startSound = () => {
+      if (!videoRef.current) return;
+      videoRef.current.muted = false;
+      document.removeEventListener('pointerdown', startSound);
+      document.removeEventListener('keydown', startSound);
+    };
+
+    document.addEventListener('pointerdown', startSound);
+    document.addEventListener('keydown', startSound);
+
+    return () => {
+      document.removeEventListener('pointerdown', startSound);
+      document.removeEventListener('keydown', startSound);
+    };
+  }, []);
 
   return (
     <div className="intro-wrapper">
@@ -35,20 +54,11 @@ export default function IntroVideo({ onFinish }) {
 
       <div className="intro-controls">
         <button
-          className="icon-btn"
-          onClick={toggleMute}
-          aria-label={isMuted ? 'Unmute intro' : 'Mute intro'}
-          aria-pressed={!isMuted}
+          className="skip-btn"
+          onClick={finish}
+          aria-label="Skip intro"
           type="button"
         >
-          <img
-            src={isMuted ? '/mute.png' : '/unmute.png'}
-            alt=""
-            className="icon-btn-img"
-          />
-        </button>
-
-        <button className="skip-btn" onClick={finish} aria-label="Skip intro" type="button">
           Skip ▸
         </button>
       </div>
