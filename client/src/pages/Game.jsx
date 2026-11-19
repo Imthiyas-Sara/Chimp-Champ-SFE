@@ -55,8 +55,6 @@ export default function Game() {
     }
   }, []);
 
-  // Single outcome decision: 3+ cleared missions = complete, otherwise failed.
-  // finalScore is passed explicitly so the last mission's points are included.
   const endGame = useCallback(
     async (finalLives, finalMissions, finalScore) => {
       clearTimer();
@@ -109,7 +107,7 @@ export default function Game() {
 
       const puzzle = await fetchBananaPuzzle();
       console.log('🍌 ANSWER:', puzzle.solution);
-      
+
       if (!startTimeRef.current) startTimeRef.current = Date.now();
 
       setPuzzle(puzzle);

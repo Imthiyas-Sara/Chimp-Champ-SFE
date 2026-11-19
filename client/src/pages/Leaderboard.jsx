@@ -34,6 +34,7 @@ export default function Leaderboard() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
+  //AI usage to fix error
   /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
     if (tab !== 'global') return;

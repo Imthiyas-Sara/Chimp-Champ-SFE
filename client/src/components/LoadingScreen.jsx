@@ -18,8 +18,7 @@ export default function LoadingScreen({ onDone, durationMs = 5000 }) {
       <div className="loading-music-control">
         <MusicButton />
       </div>
-
-      {/* CENTER — logo */}
+     
       <div className="loading-center">
         <img
           src="/logo1.png"
@@ -31,7 +30,6 @@ export default function LoadingScreen({ onDone, durationMs = 5000 }) {
         />
       </div>
 
-      {/* BOTTOM CENTER — dots + text */}
       <div className="loading-bottom">
         <div className="loading-dots" aria-hidden="true">
           <span />
@@ -42,7 +40,7 @@ export default function LoadingScreen({ onDone, durationMs = 5000 }) {
         <p className="loading-text">Swinging into the jungle…</p>
       </div>
 
-      {/* BOTTOM-RIGHT — king */}
+
       <img
         src="/king.png"
         alt=""

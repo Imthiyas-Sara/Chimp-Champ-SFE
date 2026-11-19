@@ -56,7 +56,6 @@ export function AuthProvider({ children }) {
       method: 'POST',
       body: { username, email, password },
     });
-    // Intentionally do NOT setUser — user must log in explicitly.
     return data.user;
   }, []);
 

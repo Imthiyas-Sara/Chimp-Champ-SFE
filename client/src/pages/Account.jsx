@@ -54,8 +54,8 @@ function formatJoinDate(iso) {
   return d.toLocaleString('en-US', { month: 'long', year: 'numeric' });
 }
 
-const AVATAR_SIZE = 150; // px — display size of the editor circle
-const OUTPUT_SIZE = 512; // px — exported image size
+const AVATAR_SIZE = 150; 
+const OUTPUT_SIZE = 512; 
 
 export default function Account() {
   const { user, logout, refreshUser } = useAuth();
@@ -75,14 +75,14 @@ export default function Account() {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
 
-  // Avatar editor state
+  // Avatar editor state // Artificial intelligence code
   const [editorOpen, setEditorOpen] = useState(false);
   const [editorSrc, setEditorSrc] = useState(null);
   const [offsetX, setOffsetX] = useState(0);
   const [offsetY, setOffsetY] = useState(0);
   const [zoom, setZoom] = useState(1);
 
-  // Keep the editable field in sync after a profile refresh.
+  
   /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
     if (user?.username) setNewUsername(user.username);
@@ -106,7 +106,7 @@ export default function Account() {
   const badgeSince =
     currentBadge.name === 'Baby Monkey' ? 'Jungle Baby' : currentBadge.name;
 
-  // ---------- Helper: compute cover scale + display size ----------
+  // AI code 
   const getCoverDims = (img, scale) => {
     const circleSize = AVATAR_SIZE;
     if (!img || !img.naturalWidth || !img.naturalHeight) {
@@ -123,7 +123,7 @@ export default function Account() {
     return { dispW, dispH, maxOffsetX, maxOffsetY };
   };
 
-  // ---------- Name editing ----------
+ 
   const handleEditName = () => {
     setNewUsername(user.username);
     setEditingName(true);
@@ -165,6 +165,7 @@ export default function Account() {
     setError('');
   };
 
+  // AI Code
   // ---------- Avatar editing ----------
   const handleImageClick = () => {
     fileInputRef.current?.click();
@@ -319,12 +320,11 @@ export default function Account() {
     setError('');
   };
 
-  // ---------- Logout ----------
+ 
   const handleLogout = async () => {
     await logout();
   };
 
-  // ---------- Render ----------
   return (
     <div className="acc-bg">
       <Navbar user={user} />
