@@ -154,7 +154,7 @@ Interoperability allows ChimChamp to communicate with external services.
 - Will be used according to the available API endpoints and response formats.
 - Requires error handling for unsuccessful requests and unavailable services.
 
-**Sound API — Planned**
+**Sound API — Jamendo**
 - Intended to support background music.
 - Will provide play and pause functionality where supported.
 - The provider and integration method will be selected during development.
@@ -180,6 +180,6 @@ React event handlers, state updates, browser events, and backend request handler
 
 ---
 
-**Project Status:** 90% completion...........
+**Project Status:** completed...........
 
 **Project Name:** Chimp Champ 🍌
